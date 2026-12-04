@@ -1,0 +1,136 @@
+import { useState, type CSSProperties } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { getProject, projects, type Project } from '@/data/projects';
+import { ArchitectureDiagram } from '@/components/cases/ArchitectureDiagram';
+import { ProductArt } from '@/components/cases/ProductArt';
+import { ButtonLink } from '@/components/ui/Button';
+import NotFound from '@/pages/NotFound';
+
+function CaseJourney({project}:{project:Project}) {
+  const [active,setActive]=useState(0);
+  const current=project.journey[active];
+  return <section id="case-journey" className="fg-case-section"><div className="fg-case-section-head"><div><p className="fg-case-eyebrow">02 / Expérience utilisateur</p><h2>Du premier clic au résultat.</h2></div><p>Explorez chaque étape du parcours fonctionnel.</p></div><div className="fg-case-journey"><div className="fg-case-steps" aria-label="Étapes du parcours">{project.journey.map((step,i)=><button key={step.step} type="button" onClick={()=>setActive(i)} aria-pressed={i===active}><span className="fg-step-num">{String(i+1).padStart(2,'0')}</span><strong>{step.step}</strong><ArrowRight size={14}/></button>)}</div><div className="fg-step-detail" aria-live="polite"><div className="fg-step-detail-meta"><span>Étape {active+1} / {project.journey.length}</span><div className="fg-step-progress" aria-hidden>{project.journey.map((_,i)=><i key={i} className={i<=active?'is-filled':''}/>)}</div></div><div className="fg-step-detail-main"><span className="fg-step-watermark" aria-hidden>{String(active+1).padStart(2,'0')}</span><h3>{current.step}</h3><p>{current.text}</p></div><div className="fg-step-navigation"><button type="button" disabled={active===0} onClick={()=>setActive(i=>i-1)} aria-label="Étape précédente"><ArrowLeft size={17}/></button><button type="button" disabled={active===project.journey.length-1} onClick={()=>setActive(i=>i+1)}>Étape suivante <ArrowRight size={17}/></button></div></div></div></section>;
+}
+function CaseBody({p}:{p:Project}) {
+  return <div className="fg-case-body" style={{'--case-accent':p.theme.accent,'--case-soft':p.theme.accentSoft,'--case-surface':p.theme.surface} as CSSProperties}>
+    <div className="shell fg-case-shell">
+      <nav className="fg-case-subnav" aria-label="Dans cette étude de cas"><span>Dans cette étude</span>{[{id:'case-concept',label:'Concept'},{id:'case-journey',label:'Parcours'},{id:'case-features',label:'Fonctionnalités'},{id:'case-role',label:'Mon rôle'},{id:'case-architecture',label:'Architecture'},{id:'case-learnings',label:'Enseignements'}].map(l=><a href={'#'+l.id} key={l.id} onClick={e=>{e.preventDefault();document.getElementById(l.id)?.scrollIntoView({block:'start'});}}>{l.label}</a>)}</nav>
+      <section id="case-concept" className="fg-case-section fg-case-concept"><div className="fg-case-section-head"><div><p className="fg-case-eyebrow">01 / Concept</p><h2>Du problème à la solution.</h2></div></div><div className="fg-case-concept-grid"><article><span className="fg-case-overline"><i/> Le point de départ</span><p>{p.problem}</p>{p.audience&&<div className="fg-case-audience"><span>Pour qui ?</span><strong>{p.audience}</strong></div>}</article><article className="fg-case-solution"><span className="fg-case-overline"><i/> La réponse produit</span><p>{p.solution}</p><div className="fg-case-connector" aria-label="Principales étapes">{[p.journey[0],p.journey[Math.floor(p.journey.length/2)],p.journey[p.journey.length-1]].map((j,i)=><div key={j.step}>{i>0&&<ArrowRight size={14}/>}<span>{j.step}</span></div>)}</div></article></div></section>
+      <CaseJourney key={p.slug} project={p}/>
+      <section id="case-features" className="fg-case-section"><div className="fg-case-section-head"><div><p className="fg-case-eyebrow">03 / Fonctionnalités</p><h2>Les briques du produit.</h2></div><p>Les capacités qui donnent vie au parcours.</p></div><div className="fg-case-features">{p.features.map((f,i)=><article key={f.title}><div className="fg-case-feature-top"><span className="fg-feature-icon" aria-hidden><FeatureGlyph index={i}/></span><span>{String(i+1).padStart(2,'0')}</span></div><h3>{f.title}</h3><p>{f.text}</p></article>)}</div></section>
+      <section id="case-role" className="fg-case-section"><div className="fg-case-section-head"><div><p className="fg-case-eyebrow">04 / Contribution</p><h2>Ma part dans le projet.</h2></div></div><div className="fg-case-role-grid"><article className="fg-case-role-main"><span className="fg-case-overline">{p.role}</span><ul>{p.roleDetails.map((r,i)=><li key={r}><span>{String(i+1).padStart(2,'0')}</span><p>{r}</p></li>)}</ul></article><div><article className="fg-case-approach"><h3>Choix de conception</h3>{p.approach.map(a=><p key={a}>{a}</p>)}</article><div className="fg-case-stack"><h3>Technologies mobilisées</h3>{p.stack.map(s=><div key={s.group}><span>{s.group}</span><div>{s.items.map(item=><b key={item}>{item}</b>)}</div></div>)}</div></div></div></section>
+      <section id="case-architecture" className="fg-case-section"><div className="fg-case-section-head"><div><p className="fg-case-eyebrow">05 / Architecture</p><h2>Comment les briques se connectent.</h2></div><p>Un schéma fonctionnel, du point d’entrée au service rendu.</p></div><div className="fg-case-architecture"><ArchitectureDiagram project={p}/></div></section>
+      <section id="case-learnings" className="fg-case-section"><div className="fg-case-section-head"><div><p className="fg-case-eyebrow">06 / Enseignements</p><h2>Ce que j’en retiens.</h2></div></div><div className="fg-case-learnings">{p.learnings.map((l,i)=><article key={l}><span>{String(i+1).padStart(2,'0')}</span><p>{l}</p></article>)}</div></section>
+    </div>
+  </div>;
+}
+function FeatureGlyph({index}:{index:number}){return <svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{index%6===0?<><rect x="5" y="4" width="22" height="24" rx="4"/><path d="M10 11h12M10 16h12M10 21h7"/></>:index%6===1?<><path d="m16 3 3.2 9.8L29 16l-9.8 3.2L16 29l-3.2-9.8L3 16l9.8-3.2z"/></>:index%6===2?<><path d="M26 13a10 10 0 1 0-3 10m3-17v7h-7"/><path d="m12 16 3 3 6-7"/></>:index%6===3?<><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M16 8v14m-5-5 5 5 5-5"/></>:index%6===4?<><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M3 12h26M10 19h12"/></>:<><circle cx="16" cy="16" r="11"/><path d="m10 16 4 4 8-8"/></>}</svg>}
+export default function ProjectPage() {
+  const { slug } = useParams();
+  const project = getProject(slug);
+  if (!project) return <NotFound />;
+  return <ProjectView slug={project.slug} />;
+}
+
+function ProjectView({ slug }: { slug: string }) {
+  const p = getProject(slug)!;
+  usePageMeta(`${p.name} — Étude de cas`, `${p.tagline} Étude de cas complète : problème, solution, rôle, architecture et enseignements.`);
+
+  const idx = projects.findIndex((x) => x.slug === slug);
+  const next = projects[(idx + 1) % projects.length];
+  const t = p.theme;
+
+  return (
+    <div style={{ color: t.ink }} className="fg-case-page">
+      {/* Themed hero */}
+      <header className="fg-case-hero relative overflow-hidden pb-16 pt-32 md:pt-40" style={{ background: `linear-gradient(160deg, ${t.from} 0%, ${t.surface} 65%)` }}>
+        <div className="pointer-events-none absolute inset-0 grid-texture opacity-60" aria-hidden />
+        <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full blur-3xl" style={{ background: `${t.accent}26` }} aria-hidden />
+        <div className="shell relative">
+          <Link to="/#realisations" className="meta inline-flex items-center gap-2 transition-opacity hover:opacity-70" style={{ color: t.ink }}>
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Toutes les réalisations
+          </Link>
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="meta" style={{ color: t.accent }}>
+                Projet {p.index} — {p.category}
+              </p>
+              <h1 className="display mt-4 text-[clamp(2.6rem,6.5vw,5rem)] leading-[0.98]" style={{ color: t.ink }}>
+                {p.name}
+              </h1>
+              <p className="mt-4 display text-2xl italic" style={{ color: t.accentSoft }}>
+                {p.tagline}
+              </p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed" style={{ color: `${t.ink}CC` }}>
+                {p.pitch}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-6 text-sm font-medium transition-transform hover:scale-[1.02]"
+                  style={{ background: t.accent, color: t.surface }}
+                >
+                  Visiter le site <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </a>
+                <span className="inline-flex min-h-[44px] items-center rounded-lg border px-5 text-sm" style={{ borderColor: `${t.ink}33`, color: t.ink }}>
+                  {p.role}
+                </span>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="fg-case-art"><ProductArt project={p}/></div>
+            </div>
+          </div>
+          <dl className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {p.facts.map((f) => (
+              <div key={f.label} className="rounded-xl border px-4 py-3" style={{ borderColor: `${t.ink}1F`, background: 'rgba(0,0,0,0.18)' }}>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em]" style={{ color: `${t.ink}99` }}>
+                  {f.label}
+                </dt>
+                <dd className="mt-1 text-lg font-medium" style={{ color: t.ink }}>
+                  {f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>
+
+      <CaseBody p={p}/>
+      <div style={{ background: '#0c1015' }} className="fg-case-next-wrap">
+        <section className="shell pb-24 md:pb-32">
+          <Link
+            to={`/projets/${next.slug}`}
+            className="group flex items-center justify-between gap-6 rounded-2xl border p-8 transition-transform hover:scale-[1.01] md:p-10"
+            style={{ borderColor: `${t.ink}1F`, background: `linear-gradient(135deg, ${next.theme.from}, ${next.theme.surface})` }}
+          >
+            <div>
+              <p className="meta" style={{ color: next.theme.accent }}>
+                Projet suivant
+              </p>
+              <p className="display mt-3 text-3xl md:text-4xl" style={{ color: next.theme.ink }}>
+                {next.name}
+              </p>
+              <p className="mt-2 text-sm opacity-70" style={{ color: next.theme.ink }}>
+                {next.tagline}
+              </p>
+            </div>
+            <ArrowRight className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" style={{ color: next.theme.accent }} aria-hidden />
+          </Link>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <ButtonLink to="/#realisations" variant="secondary">
+              <ArrowLeft className="h-4 w-4" aria-hidden /> Toutes les réalisations
+            </ButtonLink>
+            <ButtonLink to="/#contact" variant="secondary">
+              Discuter d'un projet similaire
+            </ButtonLink>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
