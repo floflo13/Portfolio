@@ -1,0 +1,13 @@
+{
+  "projectId": "73432133",
+  "functions": {
+    "ask-florian": {
+      "hasChanged": false,
+      "hash": "d827dd2f258e67d0c3886214186680556f2ab0325d7adb1f26964141886e3e19"
+    },
+    "contact": {
+      "hasChanged": false,
+      "hash": "5f28419f05d707addc28182c58a2c6bcb305af7d3eb4621a93e1c3a819c2956f"
+    }
+  }
+}

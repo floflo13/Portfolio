@@ -1,0 +1,5 @@
+[functions.ask-florian]
+verify_jwt = true
+
+[functions.contact]
+verify_jwt = true

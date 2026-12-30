@@ -1,0 +1,16 @@
+.attendance{background:var(--paper);color:var(--tone);border-radius:18px;padding:clamp(14px,2vw,32px);font-size:14px;font-variant-numeric:tabular-nums}
+.att-head,.att-controls,.attendance dl,.att-chart{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.att-head strong{font-size:clamp(18px,1.6vw,26px);letter-spacing:-.03em}
+.att-head small,.attendance dt{color:var(--sub);font-size:12px}
+.att-controls{margin:18px 0}
+.att-controls select{flex:1;background:var(--card);border:1px solid var(--stroke);border-radius:12px;padding:10px 6px;color:inherit;font-size:16px;min-width:0}
+.attendance dl>div{flex:1}
+.attendance dd{font-size:clamp(26px,2.4vw,40px);font-weight:550;letter-spacing:-.04em}
+.att-chart{height:170px;flex-wrap:nowrap;gap:2px;margin:16px 0;background:repeating-linear-gradient(0deg,transparent 0 24%,var(--stroke) 24% 24.5%,transparent 24.5% 25%)}
+.expanded .att-chart{height:clamp(210px,35vh,360px)}
+.attendance .att-chart button{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px;font-size:clamp(10px,1vw,14px);border-radius:6px;background:transparent!important;color:inherit}
+.att-chart small{font-size:inherit;white-space:nowrap}
+.att-chart i{display:block;width:70%;max-width:64px;background:var(--line);border-radius:6px 6px 2px 2px;transition:height .4s,background .25s}
+.att-chart button:is(:hover,[aria-pressed=true]) i{background:var(--tone)}
+.att-result{border-top:1px solid var(--stroke);padding-top:12px;min-height:4em;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.att-chart i{transition:none}}

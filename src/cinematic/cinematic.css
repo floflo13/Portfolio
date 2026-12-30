@@ -1,0 +1,47 @@
+/* Cinématique autonome sur l’accueil. Les sections métier gardent leurs propres styles. */
+.cine-track { --cine-progress: 0; position: relative; background: #171611; color: #fffaf0; overflow-anchor: none; }
+.cine-track[data-interactive="true"] { height: 465svh; }
+.cine-stage { position: sticky; top: 0; min-height: 660px; height: 100svh; isolation: isolate; overflow: hidden; }
+.cine-visual, .cine-overlay, .cine-world, .cine-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cine-visual { z-index: -2; background: #2a1e17; }
+.cine-poster { object-fit: cover; object-position: 64% center; }
+.cine-world { visibility: hidden; }
+.cine-world[data-rendering="true"] { visibility: visible; }
+.cine-world canvas { display: block; width: 100%; height: 100%; }
+.cine-overlay { z-index: -1; background: linear-gradient(90deg, rgba(13,11,9,.93), rgba(14,11,9,.66) 35%, transparent 78%), linear-gradient(0deg,#12110fe8,transparent 23%,transparent 83%,#14110eda); }
+.cine-inner { width: min(100% - 104px, 1420px); height: 100%; margin: auto; display: grid; grid-template-rows: auto 1fr auto; padding: 113px 0 34px; }
+.cine-header { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #fff4; color: #f7ecdb; font: 500 10px/1.3 'JetBrains Mono Variable', monospace; letter-spacing: .16em; }
+.cine-editorial { align-self: center; max-width: min(56vw, 775px); padding: 24px 0; }
+.cine-chapter-label { display: block; margin-bottom: 15px; color: var(--cine-accent); font: 500 11px/1.4 'JetBrains Mono Variable', monospace; letter-spacing: .16em; text-transform: uppercase; }
+.cine-editorial h1, .cine-editorial h2 { font-size: clamp(4rem, 8.65vw, 9.3rem); font-weight: 550; letter-spacing: -.083em; line-height: .87; white-space: pre-line; text-wrap: balance; }
+.cine-editorial p { margin: 24px 0 0; max-width: 400px; color: #faedddd9; font-size: clamp(1rem, 1.42vw, 1.25rem); line-height: 1.55; }
+.cine-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.cine-actions a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 15px; font-size: 13px; font-weight: 650; color: #161710; background: var(--cine-accent); border-radius: 4px; }
+.cine-actions a + a { background: #211b17a8; border: 1px solid #fff5; color: #fff8f0; }
+.cine-controls nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; }
+.cine-controls button { min-height: 44px; color: #eadcc9; text-align: left; font-size: 13px; padding: 5px 0; }
+.cine-controls button[aria-current] { color: var(--cine-accent); font-weight: 720; }
+.cine-actions a:hover, .cine-controls button:hover { filter: brightness(1.18); }
+.cine-progress { height: 2px; background: #fff4; }
+.cine-progress div { width: 100%; height: 100%; transform: scaleX(var(--cine-progress)); transform-origin: left center; background: var(--cine-accent); }
+.fg-home:has(.cine-track) .fg-section { border-top: 1px solid #dfb99c16; }
+@media (max-width: 760px) {
+  .cine-stage { min-height: 550px; }
+  .cine-track[data-interactive="true"] { height: 395svh; }
+  .cine-inner { width: calc(100% - 36px); padding: 85px 0 18px; }
+  .cine-header { letter-spacing: .08em; }
+  .cine-editorial { align-self: end; max-width: 100%; }
+  .cine-editorial h1, .cine-editorial h2 { font-size: clamp(3.2rem, 12vw, 5.5rem); }
+  .cine-editorial p { margin-top: 13px; font-size: 1rem; }
+  .cine-actions { margin-top: 15px; }
+  .cine-overlay { background: linear-gradient(0deg,#12100ff2 6%,#181210b8 37%,transparent 72%,#15110ed9); }
+  .cine-controls nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 6px; }
+  .cine-controls button { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .cine-track[data-interactive="true"] { height: auto; } }
+
+.cine-editorial :is(a,button):focus-visible, .cine-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-height: 620px) and (min-width: 761px) {
+  .cine-stage { min-height: 580px; }
+  .cine-editorial h1, .cine-editorial h2 { font-size: clamp(2.8rem, 7vw, 5.5rem); }
+}
