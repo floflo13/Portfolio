@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -32,9 +33,9 @@ export function SystemMap({className = ''}: {className?: string}) {
     return ()=>mq.removeEventListener('change',change);
   },[]);
   useEffect(()=>{ if(moving) svg.current?.unpauseAnimations?.(); else svg.current?.pauseAnimations?.(); },[moving]);
-  return <div className={`fg-cosmos ${className}`} data-motion={moving?'running':'paused'} role="group" aria-label="Cartographie interactive : Business Intelligence, IA appliquée et produit numérique" onKeyDown={e=>{if(e.key==='Escape'){setSelected(null);}}}>
-    <div className="fg-cosmos-top"><span><i/> SYSTEM MAP</span></div>
-    <svg ref={svg} className="fg-cosmos-svg" viewBox="0 0 500 500" role="group" aria-label="Trois domaines reliés autour du portrait de Florian Guillot">
+  return <div className={`fg-cosmos ${className}`} data-motion={moving?'running':'paused'} role="group" aria-label={tr("Cartographie interactive : Business Intelligence, IA appliquée et produit numérique")} onKeyDown={e=>{if(e.key==='Escape'){setSelected(null);}}}>
+    <div className="fg-cosmos-top"><span><i/>{tr(" SYSTEM MAP")}</span></div>
+    <svg ref={svg} className="fg-cosmos-svg" viewBox="0 0 500 500" role="group" aria-label={tr("Trois domaines reliés autour du portrait de Florian Guillot")}>
       <defs>
         <radialGradient id={`${uid}-aura`}><stop stopColor="#78c7ad" stopOpacity=".23"/><stop offset=".48" stopColor="#4e928e" stopOpacity=".105"/><stop offset="1" stopColor="#0d1318" stopOpacity="0"/></radialGradient>
         <radialGradient id={`${uid}-core`}><stop stopColor="#d0ffe1" stopOpacity=".36"/><stop offset=".56" stopColor="#76e0b4" stopOpacity=".13"/><stop offset="1" stopColor="#76e0b4" stopOpacity="0"/></radialGradient>
@@ -62,17 +63,17 @@ export function SystemMap({className = ''}: {className?: string}) {
         <circle cx="250" cy="250" r="64" fill="#142522" stroke={`url(#${uid}-rim)`} strokeWidth="1.7"/>
         <image href="/images/florian-portrait.webp" x="188" y="188" width="124" height="124" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${uid}-portrait)`}/>
         <circle cx="250" cy="250" r="58" stroke="#e1faec" strokeOpacity=".55" fill="none"/>
-        <g><rect x="194" y="319" width="112" height="24" rx="12" fill="#101b20" stroke="#46615e"/><circle cx="206" cy="331" r="3" fill="#b6f4ce"/><text x="255" y="335" fill="#e9f4f0" textAnchor="middle" fontSize="10.8" fontWeight="600">Florian Guillot</text></g>
+        <g><rect x="194" y="319" width="112" height="24" rx="12" fill="#101b20" stroke="#46615e"/><circle cx="206" cy="331" r="3" fill="#b6f4ce"/><text x="255" y="335" fill="#e9f4f0" textAnchor="middle" fontSize="10.8" fontWeight="600">{tr("Florian Guillot")}</text></g>
       </g>
-      {NODES.map(n=>{const on=active===n.id;const labelY=n.id==='product'?n.y+39:n.y-38;return <Link key={n.id} to={n.to} tabIndex={0} aria-label={`${n.title} - explorer le domaine`} className="fg-cosmos-node" data-active={on} onPointerEnter={e=>{if(e.pointerType==='mouse')setSelected(n.id);}} onFocus={()=>setSelected(n.id)} onClick={()=>setSelected(n.id)} style={{'--node-color':n.color} as React.CSSProperties}>
+      {NODES.map(n=>{const on=active===n.id;const labelY=n.id==='product'?n.y+39:n.y-38;return <Link key={n.id} to={n.to} tabIndex={0} aria-label={tr(`${n.title} - explorer le domaine`)} className="fg-cosmos-node" data-active={on} onPointerEnter={e=>{if(e.pointerType==='mouse')setSelected(n.id);}} onFocus={()=>setSelected(n.id)} onClick={()=>setSelected(n.id)} style={{'--node-color':n.color} as React.CSSProperties}>
         <circle cx={n.x} cy={n.y} r="33" fill="transparent"/>
         <rect x={n.x-58} y={labelY-14} width="116" height="25" rx="12.5" fill="transparent"/>
         <circle className="fg-cosmos-node-halo" cx={n.x} cy={n.y} r="19" fill="none" stroke={n.color} strokeOpacity=".32"/>
         <circle className="fg-cosmos-node-ring" cx={n.x} cy={n.y} r="19" fill="#15202a" stroke={n.color} strokeOpacity=".75" strokeWidth="1.1"/>
         <g transform={`translate(${n.x} ${n.y})`}><path d={n.icon} fill="none" stroke={n.color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></g>
-        <text x={n.x} y={labelY+3} textAnchor="middle" fill={n.color} fontSize="11" fontWeight="600" letterSpacing="1.1">{n.label}</text>
+        <text x={n.x} y={labelY+3} textAnchor="middle" fill={n.color} fontSize="11" fontWeight="600" letterSpacing="1.1">{tr(n.label)}</text>
       </Link>})}
     </svg>
-    <div className="fg-cosmos-bottom" aria-live="polite">{current?<Link className="fg-cosmos-detail" to={current.to}><span><strong style={{color:current.color}}>{current.title}</strong><small>{current.body}</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link>:<><span>Trois expertises, un point de convergence.</span><span className="fg-cosmos-online"><i/> CONNECTED</span></>}</div>
+    <div className="fg-cosmos-bottom" aria-live="polite">{current?<Link className="fg-cosmos-detail" to={current.to}><span><strong style={{color:current.color}}>{tr(current.title)}</strong><small>{tr(current.body)}</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link>:<><span>{tr("Trois expertises, un point de convergence.")}</span><span className="fg-cosmos-online"><i/>{tr(" CONNECTED")}</span></>}</div>
   </div>;
 }

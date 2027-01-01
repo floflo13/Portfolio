@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { useId, useMemo, useState } from 'react';
 import { formatCompact } from '@/lib/text';
 
@@ -30,7 +31,7 @@ export function LineChart({ labels, series, height = 220, formatValue }: { label
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height }} role="img" aria-label="Évolution mensuelle">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height }} role="img" aria-label={tr("Évolution mensuelle")}>
         {[0.25, 0.5, 0.75, 1].map((f) => (
           <line key={f} x1={pad.l} x2={W - pad.r} y1={pad.t + ih * (1 - f)} y2={pad.t + ih * (1 - f)} stroke="rgba(163,170,185,0.12)" strokeWidth="1" />
         ))}
@@ -55,7 +56,7 @@ export function LineChart({ labels, series, height = 220, formatValue }: { label
         {labels.map((l, i) =>
           i % Math.ceil(labels.length / 8) === 0 || i === labels.length - 1 ? (
             <text key={l + i} x={pad.l + (i / (labels.length - 1 || 1)) * iw} y={H - 6} textAnchor="middle" fontSize="10" fill="#A3AAB9">
-              {l}
+              {tr(l)}
             </text>
           ) : null,
         )}
@@ -83,11 +84,11 @@ export function LineChart({ labels, series, height = 220, formatValue }: { label
           className="pointer-events-none absolute top-2 z-10 rounded-lg border border-ink-500 bg-ink-900/95 px-3 py-2 text-xs shadow-xl"
           style={{ left: `${(hover / labels.length) * 100}%`, transform: hover > labels.length / 2 ? 'translateX(-105%)' : 'translateX(5%)' }}
         >
-          <p className="meta mb-1">{labels[hover]}</p>
+          <p className="meta mb-1">{tr(labels[hover])}</p>
           {series.map((s) => (
             <p key={s.key} className="flex items-center gap-2 text-ink-50">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: s.color }} />
-              {s.key}: <strong>{fmt(s.values[hover])}</strong>
+              {tr(s.key)}: <strong>{tr(fmt(s.values[hover]))}</strong>
             </p>
           ))}
         </div>
@@ -105,9 +106,9 @@ export function BarList({ points, color, formatValue }: { points: { key: string;
       {points.map((p) => (
         <li key={p.key}>
           <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-            <span className="text-ink-50">{p.key}</span>
+            <span className="text-ink-50">{tr(p.key)}</span>
             <span className="font-mono text-xs text-ink-200">
-              {fmt(p.revenue)} <span className="text-ink-300">· {Math.round((p.margin / p.revenue) * 100)} % marge</span>
+              {tr(fmt(p.revenue))} <span className="text-ink-300">· {tr(Math.round((p.margin / p.revenue) * 100))}{tr(" % marge")}</span>
             </span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-ink-600/40">
@@ -126,14 +127,14 @@ export function ShareBar({ points, colors }: { points: { key: string; revenue: n
     <div>
       <div className="flex h-3.5 overflow-hidden rounded-full">
         {points.map((p, i) => (
-          <div key={p.key} style={{ width: `${(p.revenue / total) * 100}%`, background: colors[i % colors.length] }} title={`${p.key} · ${Math.round((p.revenue / total) * 100)} %`} />
+          <div key={p.key} style={{ width: `${(p.revenue / total) * 100}%`, background: colors[i % colors.length] }} title={tr(`${p.key} · ${Math.round((p.revenue / total) * 100)} %`)} />
         ))}
       </div>
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-200">
         {points.map((p, i) => (
           <li key={p.key} className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-sm" style={{ background: colors[i % colors.length] }} />
-            {p.key} <span className="font-mono text-ink-300">{Math.round((p.revenue / total) * 100)} %</span>
+            {tr(p.key)} <span className="font-mono text-ink-300">{tr(Math.round((p.revenue / total) * 100))} %</span>
           </li>
         ))}
       </ul>

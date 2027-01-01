@@ -23,8 +23,8 @@ export const businessConcepts: Concept[] = [
   { id: 'ssas', label: 'SSAS Tabular', patterns: ['ssas', 'tabular', 'analysis services'], status: 'match', evidence: 'Création et maintenance de modèles SSAS Tabular.', refs: [AP, EVO] },
   { id: 'ssrs', label: 'SSRS', patterns: ['ssrs', 'reporting services', 'rapports pagines'], status: 'match', evidence: 'Rapports SSRS chez Evoteo.', refs: [EVO] },
   { id: 'pq', label: 'Power Query', patterns: ['power query', 'm language'], status: 'match', evidence: 'Préparation et transformation des données.', refs: [BI_LAB] },
-  { id: 'model', label: 'Modélisation décisionnelle', patterns: ['modelisation', 'modele de donnees', 'modeles de donnees', 'data model', 'star schema', 'schema en etoile', 'etoile', 'kimball', 'datamart', 'data mart'], status: 'match', evidence: 'Schémas en étoile conçus chez Evoteo et Audemars Piguet.', refs: [BI_LAB] },
-  { id: 'kpi', label: 'KPI & tableaux de bord', patterns: ['kpi', 'indicateurs', 'tableaux? de bord', 'dashboard', 'dashboards', 'reporting', 'data visualisation', 'dataviz', 'visualisation de donnees'], status: 'match', evidence: 'Conception de KPI et dashboards pour cinq départements métiers.', refs: [AP, BI_LAB] },
+  { id: 'model', label: 'Modélisation décisionnelle', patterns: ['modelisation', 'modele de donnees', 'modeles de donnees', 'data model','data models','data modelling','data modeling', 'star schema', 'schema en etoile', 'etoile', 'kimball', 'datamart', 'data mart'], status: 'match', evidence: 'Schémas en étoile conçus chez Evoteo et Audemars Piguet.', refs: [BI_LAB] },
+  { id: 'kpi', label: 'KPI & tableaux de bord', patterns: ['kpi', 'kpis','indicateurs', 'tableaux? de bord', 'dashboard', 'dashboards', 'reporting', 'data visualisation', 'dataviz', 'visualisation de donnees'], status: 'match', evidence: 'Conception de KPI et dashboards pour cinq départements métiers.', refs: [AP, BI_LAB] },
   { id: 'bi', label: 'Business Intelligence', patterns: ['business intelligence', 'decisionnel', 'bi analyst', 'analyste bi', 'consultant bi', 'developpeur bi'], status: 'match', evidence: 'Près de six ans en poste BI / Data.', refs: [AP, EVO] },
   { id: 'sql', label: 'SQL', patterns: ['sql', 't-sql', 'tsql', 'sql server'], status: 'match', evidence: 'Niveau intermédiaire - à préciser selon la profondeur attendue.', refs: [] },
   { id: 'needs', label: 'Analyse des besoins', patterns: ['recueil des besoins', 'analyse des besoins', 'besoins metiers', 'besoins metier', 'expression de besoin', 'business analysis', 'business analyst', 'requirements', 'ateliers'], status: 'match', evidence: 'Recueil et formalisation des besoins au cœur des postes Evoteo et AP.', refs: [EVO, AP] },
@@ -32,7 +32,7 @@ export const businessConcepts: Concept[] = [
   { id: 'agile', label: 'Agile / Scrum', patterns: ['agile', 'scrum', 'sprint', 'kanban'], status: 'match', evidence: 'Projets en Agile/Scrum chez Evoteo.', refs: [EVO] },
   { id: 'jira', label: 'Jira', patterns: ['jira', 'confluence'], status: 'match', evidence: 'Jira utilisé chez Evoteo.', refs: [EVO] },
   { id: 'devops', label: 'Azure DevOps', patterns: ['azure devops', 'ado'], status: 'match', evidence: 'Gestion de projets avec Azure DevOps (AP).', refs: [AP] },
-  { id: 'training', label: 'Formation des utilisateurs', patterns: ['formation des utilisateurs', 'former les utilisateurs', 'formations', 'accompagnement des utilisateurs', 'accompagnement utilisateurs', 'pedagogie', 'onboarding'], status: 'match', evidence: 'Formations Power BI conçues et animées ; formation des métiers chez AP.', refs: [EVO, AP] },
+  { id: 'training', label: 'Formation des utilisateurs', patterns: ['user training','training users','train users','formation des utilisateurs', 'former les utilisateurs', 'formations', 'accompagnement des utilisateurs', 'accompagnement utilisateurs', 'pedagogie', 'onboarding'], status: 'match', evidence: 'Formations Power BI conçues et animées ; formation des métiers chez AP.', refs: [EVO, AP] },
   { id: 'support', label: 'Support de production', patterns: ['support', 'run', 'maintenance', 'mise en production', 'environnement de production'], status: 'match', evidence: 'Support et opérations en production (AP).', refs: [AP] },
   { id: 'itil', label: 'ITIL', patterns: ['itil', 'itsm', 'gestion des incidents'], status: 'match', evidence: 'Certification ITIL.', refs: [] },
   { id: 'pmgmt', label: 'Gestion de projet', patterns: ['gestion de projet', 'chef de projet', 'pilotage de projet', 'project management', 'coordination'], status: 'match', evidence: 'Projets BI (Jira, Azure DevOps) et cycle de vie de trois produits.', refs: [AP, BR] },
@@ -80,7 +80,7 @@ export const otherRequirements: OtherRequirement[] = [
   {
     id: 'years',
     label: "Années d'expérience",
-    test: (t) => t.match(/(\d{1,2})\s*\+?\s*(?:(?:a|-)\s*\d{1,2}\s*)?(?:ans|annees|years)(?![a-z])/)?.[0] ?? null,
+    test: (t) => t.match(/(\d{1,2})\s*\+?\s*(?:(?:a|to|-)\s*\d{1,2}\s*)?(?:ans|annees|years)(?![a-z])/)?.[0] ?? null,
     assess: (found) => {
       const n = Number(found.match(/\d{1,2}/)?.[0] ?? 0);
       if (n <= 6) return { status: 'match', note: `Demandé : ${found.trim()}. Environ 6 ans en BI/Data (2018-2024), plus 2 ans d’entrepreneuriat produit.` };
@@ -115,10 +115,10 @@ export const otherRequirements: OtherRequirement[] = [
     id: 'location',
     label: 'Localisation',
     test: (t) =>
-      t.match(/geneve|lausanne|vaud|neuchatel|fribourg|valais|suisse romande|lyon|rhone|grenoble|annecy|paris|zurich|bale|berne|remote|teletravail|full remote/)?.[0] ?? null,
+      t.match(/\b(?:geneva|geneve|lausanne|vaud|nyon|morges|yverdon|montreux|vevey|renens|gland|neuchatel|fribourg|valais|suisse romande|lyon|rhone|grenoble|annecy|paris|zurich|bale|berne|remote|teletravail|full remote)\b/)?.[0] ?? null,
     assess: (found) => {
-      if (/geneve|lausanne|vaud|neuchatel|fribourg|valais|suisse romande|lyon|rhone|annecy|grenoble/.test(found))
-        return { status: 'match', note: `Lieu « ${found} » : dans ou proche des zones visées (Genève, Suisse romande, région lyonnaise).` };
+      if (/^(?:geneva|geneve|lausanne|vaud|nyon|morges|yverdon|montreux|vevey|renens|gland)$/.test(found))
+        return { status: 'match', note: `Lieu « ${found} » : dans les cantons ciblés (Genève et Vaud).` };
       if (/remote|teletravail/.test(found)) return { status: 'match', note: 'Télétravail mentionné - modalités à discuter.' };
       return { status: 'transfer', note: `Lieu « ${found} » : hors des zones prioritaires annoncées - à discuter.` };
     },

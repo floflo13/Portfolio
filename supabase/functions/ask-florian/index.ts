@@ -18,7 +18,7 @@ const ALLOWED_REFS = new Set([
 
 // Controlled knowledge base: the only facts the model may use.
 const KNOWLEDGE = `
-IDENTITÉ: Florian Guillot. Positionnement: Business Intelligence · Applied AI · Digital Product. Ouvert aux opportunités à Genève, en Suisse romande et dans la région lyonnaise.
+IDENTITÉ: Florian Guillot. Positionnement: Business Intelligence · Applied AI · Digital Product. Ouvert aux opportunités dans les cantons de Genève et de Vaud.
 EXPÉRIENCES:
 - Mars 2024 – aujourd'hui: Entrepreneur, produits numériques et IA. Cofondateur et développeur de BrandRocket et PulseMind; créateur de Spoters. Conception de produits SaaS intégrant l'IA; développement frontend et backend de MVP (React, Tailwind CSS, Supabase); intégration de plusieurs modèles IA et d'API; automatisation IA + génération de contenu + synthèse vocale; intégration Stripe; automatisation paiements, commandes, livraisons; analyse des besoins, tests, itérations, mise en production; cycle de vie produit. Développement assisté par IA (Bolt AI).
 - Juin 2020 – mars 2024: Business Intelligence Analyst, Audemars Piguet, Le Brassus (Suisse), CDI. Modèles SSAS Tabular, modélisation en étoile, mesures et KPI, rapports Power BI, accompagnement Retail, SAV, Supply Chain, Finance, RH; gestion de projets Azure DevOps; formation des utilisateurs; support de production.

@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { Lock, RotateCcw } from 'lucide-react';
 
 /** A realistic browser window frame for product mockups. Content is a conceptual illustration. */
@@ -10,10 +11,10 @@ export function BrowserMockup({ theme, urlLabel, children }: { theme: { accent: 
         <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
         <span className="ml-3 flex min-w-0 flex-1 items-center gap-1.5 rounded-md bg-white/[0.07] px-3 py-1 font-mono text-[11px] text-white/60">
           <Lock className="h-3 w-3 shrink-0" aria-hidden />
-          {urlLabel}
+          {tr(urlLabel)}
         </span>
       </div>
-      {children}
+      {tr(children)}
     </div>
   );
 }
@@ -24,19 +25,19 @@ export function ConceptShot({ theme, title, rows, badge }: { theme: { accent: st
     <div className="p-6" style={{ color: theme.ink }}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-sm font-medium" style={{ color: theme.ink }}>
-          {title}
+          {tr(title)}
         </p>
         {badge && (
           <span className="rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase" style={{ borderColor: `${theme.accent}55`, color: theme.accent }}>
-            {badge}
+            {tr(badge)}
           </span>
         )}
       </div>
       <ul className="space-y-2">
         {rows.map((r) => (
           <li key={r.label} className="flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-xs" style={{ background: 'rgba(255,255,255,0.05)' }}>
-            <span>{r.label}</span>
-            {r.value && <span className="font-mono" style={{ color: theme.accent }}>{r.value}</span>}
+            <span>{tr(r.label)}</span>
+            {r.value && <span className="font-mono" style={{ color: theme.accent }}>{tr(r.value)}</span>}
           </li>
         ))}
       </ul>
@@ -47,7 +48,6 @@ export function ConceptShot({ theme, title, rows, badge }: { theme: { accent: st
 export function ConceptLabel() {
   return (
     <p className="meta mt-3 flex items-center gap-1.5">
-      <RotateCcw className="h-3 w-3" aria-hidden /> Illustration conceptuelle - pas une capture d’écran du produit
-    </p>
+      <RotateCcw className="h-3 w-3" aria-hidden />{tr(" Illustration conceptuelle - pas une capture d’écran du produit")}</p>
   );
 }
