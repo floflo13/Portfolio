@@ -71,7 +71,7 @@ export function Signal(){
           <p>Business Intelligence<span> / </span>Data<span> / </span>IA</p>
           <Link className="sg-btn" to="/#realisations">Voir mes projets <ArrowDown size={18}/></Link>
         </div>
-        <div className="sg-foot"><a href="#chiffres"><ArrowDown size={17}/> Défiler pour explorer</a><span>Genève &nbsp; / &nbsp; Lyon</span></div>
+        <div className="sg-foot"><a href="#chiffres"><ArrowDown size={17}/> Défiler pour explorer</a><span>Genève &nbsp; / &nbsp; Vaud</span></div>
       </div>
       <div className="sg-facts">
         <h2>De la donnée au produit<span>.</span></h2>

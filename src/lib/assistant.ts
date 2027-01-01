@@ -17,13 +17,15 @@ export class AssistantError extends Error {
 
 export function answerLocally(question: string): AssistantAnswer {
   const q = ` ${normalize(question).replace(/[^a-z0-9 ]/g, ' ')} `;
+  const synonyms: Record<string,string> = {skills:'competences',work:'parcours',background:'parcours',experience:'experience',education:'formation',career:'parcours',projects:'projets',project:'projet',management:'gestion',availability:'disponibilite',location:'mobilite',languages:'langues',english:'anglais',products:'produits',ai:'ia',tools:'outils',role:'poste',roles:'poste',strengths:'competences',dashboard:'tableau de bord'};
+  const query=q+q.split(' ').map(word=>synonyms[word]||'').join(' ')+' ';
   let best: { score: number; entry: (typeof knowledge)[number] } | null = null;
   for (const entry of knowledge) {
     let score = 0;
     for (const kw of entry.keywords) {
       const k = normalize(kw);
-      if (q.includes(` ${k} `)) score += k.length > 3 ? 3 : 2;
-      else if (k.length > 4 && q.includes(k)) score += 1;
+      if (query.includes(` ${k} `)) score += k.length > 3 ? 3 : 2;
+      else if (k.length > 4 && query.includes(k)) score += 1;
     }
     if (score > (best?.score ?? 0)) best = { score, entry };
   }

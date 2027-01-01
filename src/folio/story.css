@@ -1,7 +1,8 @@
 .skill-theatre{height:250svh;position:relative;background:linear-gradient(var(--surface),#151210 18%,#151210 92%,#221812);color:#fff7ed;scroll-margin-top:-88px}
 .orbit-stage{position:sticky;height:100svh;top:0;isolation:isolate;overflow:hidden}
 .orbit-halo{position:absolute;inset:0;background:radial-gradient(ellipse 42% 60% at 50% 56%,#dea678 0%,#a56f48 22%,#543728 49%,transparent 86%);opacity:.85}
-.orbit-name{font:italic min(24vw,36svh)/1 'Instrument Serif',serif;letter-spacing:-.04em;position:absolute;left:50%;top:38%;translate:-50% -50%;color:#ffe7d4d9}
+.orbit-name{font:italic min(24vw,36svh)/1 'Instrument Serif',serif;letter-spacing:-.04em;position:absolute;inset-inline:0;top:38%;translate:0 -50%;text-align:center;pointer-events:none;color:#ffe7d4d9}
+.orbit-name>span{display:inline-block;white-space:nowrap;transform-origin:center}
 .orbit-person{position:absolute;height:70%;top:15%;left:50%;translate:-50%;z-index:11;pointer-events:none}
 .orbit-person img{height:100%;width:auto;max-width:none;filter:drop-shadow(4px 14px 22px #20130970)}
 .orbit-person:before{content:'';position:absolute;left:5%;width:90%;height:4%;bottom:0;background:#0d0804;filter:blur(11px);border-radius:100%}

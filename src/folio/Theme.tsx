@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import {useLayoutEffect,useRef,useState} from 'react'
 import {Moon,Sun} from 'lucide-react'
 
@@ -67,7 +68,7 @@ export function Theme(){
    }
    frame.current=requestAnimationFrame(tick)
  }
- return <button ref={control} type="button" className="eclipse" aria-pressed={light} aria-label="Mode clair" onClick={toggle}>
+ return <button ref={control} type="button" className="eclipse" aria-pressed={light} aria-label={tr("Mode clair")} onClick={toggle}>
   <Sun className="idle-sun" strokeWidth={1.4}/><Moon className="idle-moon" strokeWidth={1.4}/>
   <span className="lens">
    <svg className="eclipse-disc" viewBox="0 0 32 32" aria-hidden="true">

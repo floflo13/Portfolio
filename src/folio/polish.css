@@ -39,25 +39,25 @@
 #contact .fg-contact-mobility{margin-top:0}
 #contact .fg-message-form .fg-message-bottom button{border-radius:32px}
 @media(hover:hover){.folio :is(.choices button,.fg-ask-question,.fg-message-bottom button,.direct-call):hover{transform:translateY(-3px)}}
-.interior .cv-paper{background:#f8f6f0;border-radius:28px;overflow-wrap:anywhere;box-shadow:0 35px 100px #12100c30}
-.interior .cv-paper>header{border-radius:28px 28px 0 0;position:relative;background:radial-gradient(ellipse at 87% 8%,#456e62,transparent 54%),#112d2b;color:#f9f6ec;isolation:isolate;overflow:hidden}
-.cv-paper>header:before{content:'';position:absolute;inset:-110% -10% -80% 34%;z-index:-1;opacity:.42;background:repeating-radial-gradient(ellipse at center,transparent 0 20px,#e6ffea39 21px,transparent 22px);transform:rotate(-25deg) scaleX(.78)}
-.interior .cv-paper>header :is(p,a){color:#e4f4e9}
+.interior .cv-paper{background:#ffffff;border-radius:28px;overflow-wrap:anywhere;box-shadow:0 35px 100px #12100c30}
+.interior .cv-paper>header{border-radius:28px 28px 0 0;position:relative;background:radial-gradient(ellipse at 87% 8%,#633024,transparent 54%),#101117;color:#ffffff;isolation:isolate;overflow:hidden}
+.cv-paper>header:before{content:'';position:absolute;inset:-110% -10% -80% 34%;z-index:-1;opacity:.42;background:repeating-radial-gradient(ellipse at center,transparent 0 20px,#ff906451 21px,transparent 22px);transform:rotate(-25deg) scaleX(.78)}
+.interior .cv-paper>header :is(p,a){color:#f1f3f6}
 .interior .cv-paper>header h1{font:550 clamp(60px,7vw,106px)/.93 'Inter Tight Variable',sans-serif;letter-spacing:-.055em}
-.cv-paper h1 span{display:block;color:#a8e7c7}
+.cv-paper h1 span{display:block;color:#ff714e}
 .cv-paper .cv-photo{background:#ffffff0d;backdrop-filter:blur(14px);border-color:#ffffff36;box-shadow:inset 0 1px 1px #fff4}
 .cv-photo img{border-radius:50%}
 .cv-photo p{font-size:13px;font-weight:500;letter-spacing:.02em}
 .cv-grid>*{min-width:0}
-.cv-grid aside{background:#e2eee6;border-radius:0 0 28px 28px}
+.cv-grid aside{background:#f3f4f6;border-radius:0 0 28px 28px}
 .interior .cv-paper .cv-grid h2{font:570 clamp(26px,2.4vw,40px)/1.1 'Inter Tight Variable',sans-serif;letter-spacing:-.035em;text-transform:none;text-wrap:balance}
-.interior .cv-paper .cv-grid aside h2,.cv-grid #resume-professionnel{font:600 13px/1.5 'Inter Tight Variable',sans-serif;text-transform:uppercase;letter-spacing:.095em;color:#205345}
-.cv-grid #experiences{color:#174238}
+.interior .cv-paper .cv-grid aside h2,.cv-grid #resume-professionnel{font:600 13px/1.5 'Inter Tight Variable',sans-serif;text-transform:uppercase;letter-spacing:.095em;color:#b12a10}
+.cv-grid #experiences{color:#11121a}
 .cv-grid li h3{font-size:clamp(19px,1.5vw,25px);line-height:1.18}
 .cv-grid section[aria-labelledby=experiences]>div{flex-wrap:wrap}
-.cv-grid section article{border-radius:18px;background:#fff9;border-color:#15352922}
+.cv-grid section article{border-radius:18px;background:#fff9;border-color:#14152727}
 .cv-grid details[open] ul{animation:float-in .4s}
-.cv-grid aside section[aria-labelledby=competences] h3{font-size:17px;line-height:1.25;color:#19483d}
+.cv-grid aside section[aria-labelledby=competences] h3{font-size:17px;line-height:1.25;color:#171820}
 .cv-grid aside section p{font-size:14px}
 @media(min-width:1024px){.cv-grid{grid-template-columns:minmax(0,1fr) minmax(286px,30%)}.cv-grid aside{border-radius:0 0 28px 0}}
 @media(max-width:767px){.interior .cv-paper>header{gap:20px}.cv-paper>header>div:last-child{gap:14px}.cv-photo{width:100%}.cv-photo img{max-width:34%;height:auto;aspect-ratio:1}.cv-photo p{font-size:12px}}
@@ -119,3 +119,11 @@
 }
 
 .folio .orbit-stage .orbit-person.in-motion:before{display:none}
+
+.portfolio-shell .interior .fg-cv-page button.cv-download{background:var(--button);color:var(--button-text)!important}
+.fg-cv-page .cv-download:hover{box-shadow:0 0 25px var(--halo)}
+@media print{
+  .interior .fg-cv-page .cv-paper>header,.interior .fg-cv-page .cv-paper>header *{background:white!important;color:#11121a!important;box-shadow:none!important}
+  .cv-paper>header:before{display:none}
+  .interior .cv-paper section{animation:none!important;opacity:1!important;transform:none!important}
+}

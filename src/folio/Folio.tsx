@@ -1,6 +1,7 @@
+import { tr } from '@/i18n';
 import { useLayoutEffect,useRef,useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown,ArrowDownRight,ArrowUpRight,Hand,MapPin } from 'lucide-react'
+import { ArrowDown,ArrowUpRight,Hand,MapPin } from 'lucide-react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {LINKEDIN_URL} from '@/data/profile'
@@ -70,37 +71,46 @@ function Badge(){
  },[])
  return <div className="pass-zone">
   <div className="pendulum">
-   <div className="strap">FG &nbsp; ✳ &nbsp; FLORIAN GUILLOT &nbsp; ✳ &nbsp; FG</div>
+   <div className="strap">{tr("FG   ✳   FLORIAN GUILLOT   ✳   FG")}</div>
    <div className="buckle"/><div className="clasp"/>
-   <button ref={card} className="pass" aria-label="Retourner mon badge" aria-pressed={back}>
+   <button ref={card} className="pass" aria-label={tr("Retourner mon badge")} aria-pressed={back}>
     <span className="pass-side front">
-      <span className="pass-title">Florian Guillot<span>✳</span></span>
-      <span className="pass-row">BUSINESS INTELLIGENCE <span>DATA / IA</span></span>
-      <span className="id-photo"><img draggable="false" alt="Florian Guillot" src="/images/florian-portrait.webp"/></span>
-      <span className="pass-row barcode"><i/>FG - 017</span>
+      <span className="pass-title">{tr("Florian Guillot")}<span>✳</span></span>
+      <span className="pass-row">{tr("BUSINESS INTELLIGENCE ")}<span>{tr("DATA / IA")}</span></span>
+      <span className="id-photo"><img draggable="false" alt={tr("Florian Guillot")} src="/images/florian-portrait.webp"/>
+        <span className="badge-open">{tr("Ouvert aux opportunités")}</span>
+      </span>
+      <span className="pass-row barcode"><i/>{tr("FG - 017")}</span>
     </span>
-    <span className="pass-side reverse"><b>✳</b><strong>De la donnée<br/>au produit.</strong><span>Power BI · DAX · SQL<br/>IA appliquée · SaaS</span><span className="pass-row barcode"><i/>FG - 017</span></span>
+    <span className="pass-side reverse"><b>✳</b><strong>{tr("De la donnée")}<br/>{tr("au produit.")}</strong><span>Power BI · DAX<br/>Query · SSAS<br/>{tr("IA appliquée · SaaS")}</span><span className="pass-row barcode"><i/>{tr("FG - 017")}</span></span>
    </button>
   </div>
-  <div className="pass-hint"><Hand size={14}/> Glissez ou cliquez</div>
+  <div className="pass-hint"><Hand size={14}/>{tr(" Glissez ou cliquez")}</div>
  </div>
 }
 
 export function Folio(){
  const hero=useRef<HTMLElement>(null)
  useLayoutEffect(()=>{
-   const root=hero.current!, home=root.parentElement!
+   const root=hero.current!, home=root.closest('.folio')!
    const mm=gsap.matchMedia()
    mm.add('(prefers-reduced-motion: no-preference)',()=>{
-    gsap.from('.intro-copy > *',{opacity:0,y:22,stagger:.08,duration:.85,ease:'power3.out'})
-    const scroll={trigger:root,start:'top top',end:'bottom top',scrub:.38}
-    gsap.to('.silk',{yPercent:32,scale:1.13,ease:'none',scrollTrigger:scroll})
-    gsap.to('.intro-copy',{yPercent:34,opacity:0,ease:'none',scrollTrigger:scroll})
-    gsap.to('.pass-zone',{yPercent:12,rotation:6,ease:'none',scrollTrigger:scroll})
-    const hover=gsap.quickTo('.silk','xPercent',{duration:1.1,ease:'power3.out'})
-    const follow=(e:PointerEvent)=>hover(3*(e.clientX/innerWidth-.5))
+    gsap.from('.masthead > span, .intro-copy > div',{opacity:0,y:22,stagger:.08,duration:.85,ease:'power3.out'})
+    // The title, badge and light share one reversible timeline.
+    const transition=gsap.timeline({defaults:{ease:'sine.inOut'},scrollTrigger:{
+      trigger:'.sg-heading',start:'top bottom',end:'top top',scrub:.32
+    }})
+    transition
+      .to('.intro-foot',{autoAlpha:0,duration:.19},0)
+      .to('.intro-copy',{autoAlpha:0,yPercent:-14,force3D:true,duration:.53},.015)
+      .to('.pass-zone',{autoAlpha:0,yPercent:-30,force3D:true,duration:.57},.06)
+      .to('.silk-drift',{xPercent:-9,yPercent:-10,force3D:true,duration:1},0)
+      .to('.silk',{opacity:0,duration:.4},.6)
+      .fromTo('.opening .project-title',{yPercent:16,opacity:0},{yPercent:0,opacity:1,duration:.44},.28)
+    const hover=gsap.quickTo('.silk-drift','x',{duration:1.1,ease:'power3.out'})
+    const follow=(e:PointerEvent)=>hover(24*(e.clientX/innerWidth-.5))
     root.addEventListener('pointermove',follow)
-    gsap.utils.toArray<HTMLElement>('.folio .fg-section-intro,.folio .fg-career-card,.folio .fg-about-editorial-portrait,.folio .sg-heading,.folio .sg-directory').forEach(el=>{
+    gsap.utils.toArray<HTMLElement>('.folio .fg-section-intro,.folio .fg-career-card,.folio .fg-about-editorial-portrait,.folio .sg-directory').forEach(el=>{
       gsap.from(el,{y:57,opacity:0,scrollTrigger:{trigger:el,start:'top 104%',end:'top 76%',scrub:.32}})
     })
     gsap.utils.toArray<HTMLElement>('.sg-case').forEach(el=>{
@@ -109,7 +119,8 @@ export function Folio(){
       gsap.from(art,{y:105,scale:.4,rotation:el.classList.contains('sg-pulsemind')?-95:-14,ease:'power2.out',scrollTrigger:enter})
       const cards=el.querySelectorAll('.swatches i')
       if(cards.length)gsap.from(cards,{rotation:0,stagger:.08,ease:'back.out(1.3)',scrollTrigger:enter})
-      gsap.to(el.querySelector('.sg-visual'),{scale:1.55,yPercent:-20,opacity:0,ease:'power2.in',scrollTrigger:{trigger:el,start:'center 39%',end:'bottom 12%',scrub:.24}})
+      const dashboard=el.classList.contains('sg-suivi')
+      gsap.to(el.querySelector('.sg-visual'),{scale:dashboard ? .94 : 1.18,yPercent:dashboard?9:-9,opacity:0,ease:'sine.inOut',scrollTrigger:{trigger:el,start:'center 35%',end:'bottom 25%',scrub:.3}})
       const copy=el.querySelector('.sg-case-body>div')!
       gsap.fromTo(copy,{opacity:0,y:48},{opacity:1,y:0,ease:'power1.out',scrollTrigger:{trigger:el,start:'top 88%',end:'top 42%',scrub:.24}})
       gsap.to(copy.children,{yPercent:8,stagger:.06,ease:'none',scrollTrigger:{trigger:el,start:'center 34%',end:'bottom top',scrub:.32}})
@@ -132,21 +143,27 @@ export function Folio(){
    return ()=>mm.revert()
  },[])
  return <section className="intro" id="top" ref={hero}>
-  <div className="silk"/>
+  <div className="silk" aria-hidden="true">
+   <div className="silk-drift"/>
+  </div>
   <div className="intro-copy">
-   <p className="available"><i/>À la recherche d’un poste salarié BI / IA</p>
-   <h1>Florian<br/>Guillot<span className="surname-dot">.</span></h1>
-   <p className="job">Business Intelligence <span>/</span> Data <span>/</span> IA</p>
-   <p className="lead">J’ai développé des tableaux de bord pour cinq métiers chez Audemars Piguet. Aujourd’hui, je conçois et développe aussi mes propres produits.</p>
-   <div className="actions"><Link className="crystal" to="/#realisations">Mes réalisations <ArrowDownRight size={18}/></Link><Link to="/cv">Mon CV <ArrowUpRight size={16}/></Link></div>
+   <h1 className="masthead"><span className="given">Florian</span>{' '}<span className="family">Guillot</span></h1>
+   <div className="hero-left">
+     <p className="available"><i/>{tr("À la recherche d’un poste salarié BI / IA")}</p>
+     <p className="job">Business Intelligence<br/>Data <span>/</span>{tr(" IA")}</p>
+   </div>
+   <div className="hero-right">
+     <p className="lead">{tr("Chez Audemars Piguet, j’ai créé des tableaux de bord pour cinq métiers. Aujourd’hui, je développe aussi mes propres produits.")}</p>
+     <div className="actions"><Link className="crystal" to="/#realisations">{tr("Mes réalisations")}</Link><Link to="/cv">{tr("Mon CV")}</Link></div>
+   </div>
   </div>
   <Badge/>
-  <div className="intro-foot"><a href="#realisations"><ArrowDown size={16}/> Explorer</a><span><MapPin size={14}/> Genève · Lyon</span><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15}/></a></div>
+  <div className="intro-foot"><a href="#realisations"><ArrowDown size={16}/>{tr(" Explorer")}</a><span><MapPin size={14}/>{tr(" Genève · Vaud")}</span><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15}/></a></div>
  </section>
 }
 
 export function CaseLinks({slug,url}:{slug:string;url:string}){
- return <div className="actions"><Link className="crystal" to={'/projets/'+slug}>Étude de cas <ArrowUpRight size={17}/></Link><a className={slug==='suivi'?'demo-launch':undefined} href={url} target={slug==='suivi'?undefined:'_blank'} rel="noopener noreferrer">{slug==='suivi'?'Ouvrir le tableau de bord':'Site officiel'} <ArrowUpRight size={15}/></a>{slug==='eglise'&&<a className="demo-launch bible-launch" href={url+'bible/'} target="_blank" rel="noopener noreferrer">Explorer la Bible</a>}</div>
+ return <div className="actions"><Link className="crystal" to={'/projets/'+slug}>{tr("Étude de cas ")}<ArrowUpRight size={17}/></Link><a className={slug==='suivi'?'demo-launch':undefined} href={url} target={slug==='suivi'?undefined:'_blank'} rel="noopener noreferrer">{tr(slug==='suivi'?'Ouvrir le tableau de bord':'Site officiel')} <ArrowUpRight size={15}/></a>{slug==='eglise'&&<a className="demo-launch bible-launch" href={url+'bible/'} target="_blank" rel="noopener noreferrer">{tr("Explorer la Bible")}</a>}</div>
 }
 
 

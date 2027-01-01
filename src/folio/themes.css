@@ -31,12 +31,12 @@ body.day:has(.portfolio-shell){--card:#fffaf4;--stroke:#38271938;--glow:#efd2b9;
 .folio.motion-ready .sg-brandrocket .object-brandrocket{width:min(14vw,21svh);margin:0;translate:min(12vw,20svh) 12svh}
 @media(max-width:900px){.folio.motion-ready .sg-brandrocket .object-brandrocket{width:min(24vw,14svh);translate:24vw 9svh}}
 .day .portfolio-shell #contact{background:linear-gradient(130deg,#fff9ee,#ebd1b4)}
-.day :is(.fg-contact-editorial-copy,.fg-message-form,.fg-ask-window,.demo-display,.skills-sheet,.fg-global-footer,.fg-case-body,.fg-lab-page,.fg-case-next-wrap) :is(p,h1,h2,h3,h4,label,small,span,li,button,a,strong,summary,div,textarea,select,input,dt,dd,td,th){color:var(--tone)!important;border-color:var(--stroke)!important}
-.day :is(.fg-message-form,.fg-ask-window,.demo-display,.fg-global-footer,.fg-case-body,.fg-lab-page,.fg-case-next-wrap),.day :is(.fg-message-form,.fg-ask-window,.demo-display,.fg-global-footer,.fg-case-body,.fg-lab-page,.fg-case-next-wrap) :is(article,aside,button,input,textarea,select,[class*="bg-"],.panel,.fg-ask-question,.fg-ask-composer,.fg-ask-toolbar,.fg-ask-body,.fg-ask-bottom,.fg-ask-answer,.fg-ai-mini,.fg-bi-mini,.fg-step-detail,.fg-case-role-main,.fg-case-stack,.fg-case-audience,.fg-case-approach,.fg-feature-icon){background:var(--card)!important;border-color:var(--stroke)!important;color:var(--tone)!important}
-.day :is(.fg-ask-window,.fg-message-form,.fg-case-body,.fg-lab-page,.demo-display) :is(div,section,nav,ul,form,header,footer,details,table){background-color:transparent!important}
-.day :is(.fg-contact-editorial,.fg-ask-window,.fg-case-body,.fg-lab-page,.demo-display,.fg-global-footer,.fg-case-next-wrap) :is(.fg-about-cta,button[aria-pressed=true],a[class*="bg-"],button[type=submit],.fg-step-num){background:var(--glow)!important;color:var(--tone)!important}
-.day :is(.fg-ask-window,.fg-message-form,.fg-lab-page) :is(input,textarea)::placeholder{color:#73614d}
-.day :is(.fg-ask-window,.fg-message-form,.fg-case-body,.fg-lab-page,.demo-display) button:hover{background:#eddac4!important}
+.day :is(.fg-contact-editorial-copy,.fg-message-form,.fg-ask-window,.demo-display,.skills-sheet,.fg-global-footer,.fg-case-body,.fg-case-next-wrap) :is(p,h1,h2,h3,h4,label,small,span,li,button,a,strong,summary,div,textarea,select,input,dt,dd,td,th){color:var(--tone)!important;border-color:var(--stroke)!important}
+.day :is(.fg-message-form,.fg-ask-window,.demo-display,.fg-global-footer,.fg-case-body,.fg-case-next-wrap),.day :is(.fg-message-form,.fg-ask-window,.demo-display,.fg-global-footer,.fg-case-body,.fg-case-next-wrap) :is(article,aside,button,input,textarea,select,[class*="bg-"],.panel,.fg-ask-question,.fg-ask-composer,.fg-ask-toolbar,.fg-ask-body,.fg-ask-bottom,.fg-ask-answer,.fg-ai-mini,.fg-bi-mini,.fg-step-detail,.fg-case-role-main,.fg-case-stack,.fg-case-audience,.fg-case-approach,.fg-feature-icon){background:var(--card)!important;border-color:var(--stroke)!important;color:var(--tone)!important}
+.day :is(.fg-ask-window,.fg-message-form,.fg-case-body,.demo-display) :is(div,section,nav,ul,form,header,footer,details,table){background-color:transparent!important}
+.day :is(.fg-contact-editorial,.fg-ask-window,.fg-case-body,.demo-display,.fg-global-footer,.fg-case-next-wrap) :is(.fg-about-cta,button[aria-pressed=true],a[class*="bg-"],button[type=submit],.fg-step-num){background:var(--glow)!important;color:var(--tone)!important}
+.day :is(.fg-ask-window,.fg-message-form) :is(input,textarea)::placeholder{color:#73614d}
+.day :is(.fg-ask-window,.fg-message-form,.fg-case-body,.demo-display) button:hover{background:#eddac4!important}
 .day .demo-display polyline{stroke:#98420a}
 .day .demo-display .fg-region-bars b{background:#ae5925}
 .day .fg-case-body{--case-accent:#7c3816!important;--case-soft:#573723!important;--case-surface:#fffaf4!important}
@@ -60,8 +60,6 @@ body.day:has(.portfolio-shell){--card:#fffaf4;--stroke:#38271938;--glow:#efd2b9;
 .interior .cv-paper h1{font:italic clamp(64px,8vw,128px)/.95 'Instrument Serif',serif;letter-spacing:-.04em}
 .day .fg-cv-page :is(a,button):not(.cv-paper *),.day .interior>.shell :is(h1,p,a,span){color:var(--tone)!important}
 .day .fg-cv-page button{background:var(--card)}
-.day .fg-lab-page svg text{fill:#4a392e}
-.day .fg-lab-page :is(.text-mint-200,.text-lavender-300){color:#81401f!important}
 @supports(animation-timeline:view()){
 @media(prefers-reduced-motion:no-preference){
 .interior :is(.fg-case-section,.fg-lab-page section,.cv-paper section),.portfolio-shell .fg-global-footer>.shell{animation:chapter-in linear both;animation-timeline:view();animation-range:entry 0% entry 36%}

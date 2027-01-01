@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -125,12 +126,11 @@ function SectionFrame({ id, index, title, children }: { id: string; index: strin
     <section id={id} className="panel mt-6 scroll-mt-24 p-6 md:p-8">
       <Reveal>
         <p className="meta flex items-center gap-3">
-          <span className="text-mint-200">{index}</span>
-          <span className="h-px w-8 bg-ink-500" /> Démonstration
-        </p>
-        <h2 className="display mt-3 text-2xl text-ink-50 md:text-3xl">{title}</h2>
+          <span className="text-mint-200">{tr(index)}</span>
+          <span className="h-px w-8 bg-ink-500" />{tr(" Démonstration")}</p>
+        <h2 className="display mt-3 text-2xl text-ink-50 md:text-3xl">{tr(title)}</h2>
       </Reveal>
-      <div className="mt-6">{children}</div>
+      <div className="mt-6">{tr(children)}</div>
     </section>
   );
 }
@@ -142,7 +142,7 @@ function NeedsDemo() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div>
-        <p className="meta mb-2">Scénario</p>
+        <p className="meta mb-2">{tr("Scénario")}</p>
         <div className="flex flex-wrap gap-2">
           {NEED_SCENARIOS.map((s, i) => (
             <button
@@ -155,22 +155,20 @@ function NeedsDemo() {
               className={`rounded-lg border px-3.5 py-1.5 text-xs transition-colors ${i === sel ? 'border-mint-200 bg-mint-200 text-ink-900' : 'border-ink-500 text-ink-200 hover:border-ink-300'}`}
               aria-pressed={i === sel}
             >
-              {s.title}
+              {tr(s.title)}
             </button>
           ))}
         </div>
-        <p className="meta mb-2 mt-6">Besoin métier (modifiable)</p>
+        <p className="meta mb-2 mt-6">{tr("Besoin métier (modifiable)")}</p>
         <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} className="w-full resize-none rounded-xl border border-ink-500 bg-ink-900/70 p-4 text-sm leading-relaxed text-ink-50 focus:border-mint-200/60 focus:outline-none" />
-        <Disclaimer tone="champagne">
-          Démonstration à scénarios prédéfinis - les étapes affichées illustrent la méthode (besoin → objectifs → exigences → KPI), pas une génération d’IA en direct.
-        </Disclaimer>
+        <Disclaimer tone="champagne">{tr("Démonstration à scénarios prédéfinis - les étapes affichées illustrent la méthode (besoin → objectifs → exigences → KPI), pas une génération d’IA en direct.")}</Disclaimer>
       </div>
       <ol className="space-y-3">
         {scenario.steps.map((s, i) => (
           <li key={s.label} className="relative rounded-xl border border-ink-600 bg-ink-900/60 p-4 pl-12">
             <span className="absolute left-4 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-mint-200/15 font-mono text-[11px] text-mint-200">{i + 1}</span>
-            <p className="text-sm font-medium text-ink-50">{s.label} - <span className="font-normal text-ink-300">{s.detail}</span></p>
-            <p className="mt-1.5 text-sm leading-relaxed text-mint-200">→ {s.out}</p>
+            <p className="text-sm font-medium text-ink-50">{tr(s.label)} - <span className="font-normal text-ink-300">{tr(s.detail)}</span></p>
+            <p className="mt-1.5 text-sm leading-relaxed text-mint-200">→ {tr(s.out)}</p>
           </li>
         ))}
       </ol>
@@ -191,8 +189,8 @@ function WorkflowDemo() {
               className={`flex-1 rounded-xl border p-4 text-left transition-colors ${active === i ? 'border-mint-200/60 bg-mint-200/[0.07]' : 'border-ink-600 bg-ink-900/60 hover:border-ink-400'}`}
               aria-expanded={active === i}
             >
-              <p className="font-mono text-[10px] text-ink-300">{String(i + 1).padStart(2, '0')}</p>
-              <p className="mt-1 text-sm font-medium text-ink-50">{s.label}</p>
+              <p className="font-mono text-[10px] text-ink-300">{tr(String(i + 1).padStart(2, '0'))}</p>
+              <p className="mt-1 text-sm font-medium text-ink-50">{tr(s.label)}</p>
             </button>
             {i < WORKFLOW_STEPS.length - 1 && (
               <span className="flex items-center justify-center py-1 lg:px-1" aria-hidden>
@@ -205,16 +203,16 @@ function WorkflowDemo() {
       {active !== null && (
         <div className="mt-4 grid gap-4 rounded-xl border border-mint-200/30 bg-mint-900/20 p-5 sm:grid-cols-2">
           <div>
-            <p className="meta mb-1.5">Entrée de l’étape</p>
-            <p className="text-sm leading-relaxed text-ink-100">{WORKFLOW_STEPS[active].io}</p>
+            <p className="meta mb-1.5">{tr("Entrée de l’étape")}</p>
+            <p className="text-sm leading-relaxed text-ink-100">{tr(WORKFLOW_STEPS[active].io)}</p>
           </div>
           <div>
-            <p className="meta mb-1.5">Sortie de l’étape</p>
-            <p className="text-sm leading-relaxed text-mint-200">{WORKFLOW_STEPS[active].out}</p>
+            <p className="meta mb-1.5">{tr("Sortie de l’étape")}</p>
+            <p className="text-sm leading-relaxed text-mint-200">{tr(WORKFLOW_STEPS[active].out)}</p>
           </div>
         </div>
       )}
-      <p className="meta mt-4 normal-case tracking-normal">Cliquez sur une étape pour voir les données qui entrent et sortent. Basé sur le workflow réel de BrandRocket.</p>
+      <p className="meta mt-4 normal-case tracking-normal">{tr("Cliquez sur une étape pour voir les données qui entrent et sortent. Basé sur le workflow réel de BrandRocket.")}</p>
     </div>
   );
 }
@@ -229,20 +227,20 @@ function ExtractionDemo() {
           {EXTRACTION_SCENARIOS.map((s, i) => (
             <button key={s.title} type="button" onClick={() => setSel(i)} aria-pressed={i === sel}
               className={`rounded-lg border px-3.5 py-1.5 text-xs transition-colors ${i === sel ? 'border-mint-200 bg-mint-200 text-ink-900' : 'border-ink-500 text-ink-200 hover:border-ink-300'}`}>
-              {s.title}
+              {tr(s.title)}
             </button>
           ))}
         </div>
-        <blockquote className="mt-6 rounded-xl border border-ink-600 bg-ink-900/70 p-5 text-sm italic leading-relaxed text-ink-200">« {sc.text} »</blockquote>
-        <Disclaimer tone="champagne">Extraction par règles déterministes sur des textes de démonstration - pas un appel LLM.</Disclaimer>
+        <blockquote className="mt-6 rounded-xl border border-ink-600 bg-ink-900/70 p-5 text-sm italic leading-relaxed text-ink-200">« {tr(sc.text)} »</blockquote>
+        <Disclaimer tone="champagne">{tr("Extraction par règles déterministes sur des textes de démonstration - pas un appel LLM.")}</Disclaimer>
       </div>
       <div>
-        <p className="meta mb-3">Informations extraites</p>
+        <p className="meta mb-3">{tr("Informations extraites")}</p>
         <ul className="space-y-2">
           {sc.extract(sc.text).map((x) => (
             <li key={x.label} className="flex items-center justify-between gap-4 rounded-lg border border-ink-600 bg-ink-900/60 px-4 py-2.5 text-sm">
-              <span className="text-ink-300">{x.label}</span>
-              <span className="text-right font-medium text-ink-50">{x.value}</span>
+              <span className="text-ink-300">{tr(x.label)}</span>
+              <span className="text-right font-medium text-ink-50">{tr(x.value)}</span>
             </li>
           ))}
         </ul>
@@ -261,24 +259,24 @@ function DocDemo() {
           {DOC_SCENARIOS.map((s, i) => (
             <button key={s.title} type="button" onClick={() => setSel(i)} aria-pressed={i === sel}
               className={`rounded-lg border px-3.5 py-1.5 text-xs transition-colors ${i === sel ? 'border-mint-200 bg-mint-200 text-ink-900' : 'border-ink-500 text-ink-200 hover:border-ink-300'}`}>
-              {s.title}
+              {tr(s.title)}
             </button>
           ))}
         </div>
         <div className="mt-6 rounded-xl border border-ink-600 bg-ink-900/70 p-5">
-          <p className="text-sm font-medium text-ink-50">{d.title}</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-300">{d.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          <p className="text-sm font-medium text-ink-50">{tr(d.title)}</p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-300">{d.points.map((p) => <li key={p}>{tr(p)}</li>)}</ul>
         </div>
       </div>
       <div>
-        <p className="meta mb-3">Résumé & classification</p>
-        <p className="rounded-xl border border-mint-200/30 bg-mint-900/20 p-5 text-sm leading-relaxed text-ink-100">{d.summary}</p>
+        <p className="meta mb-3">{tr("Résumé & classification")}</p>
+        <p className="rounded-xl border border-mint-200/30 bg-mint-900/20 p-5 text-sm leading-relaxed text-ink-100">{tr(d.summary)}</p>
         <p className="mt-3 flex flex-wrap gap-2">
           {['Résumé', 'Classification : document professionnel', 'Points clés : extraits'].map((t) => (
-            <span key={t} className="rounded border border-ink-500 px-3 py-1 text-xs text-ink-200">{t}</span>
+            <span key={t} className="rounded border border-ink-500 px-3 py-1 text-xs text-ink-200">{tr(t)}</span>
           ))}
         </p>
-        <Disclaimer tone="champagne">Documents fictifs, résumés préparés à l’avance - démonstration du parcours, pas d’un modèle en production.</Disclaimer>
+        <Disclaimer tone="champagne">{tr("Documents fictifs, résumés préparés à l’avance - démonstration du parcours, pas d’un modèle en production.")}</Disclaimer>
       </div>
     </div>
   );
@@ -294,24 +292,24 @@ function ContentDemo() {
           {CONTENT_SCENARIOS.map((s, i) => (
             <button key={s.title} type="button" onClick={() => setSel(i)} aria-pressed={i === sel}
               className={`rounded-lg border px-3.5 py-1.5 text-xs transition-colors ${i === sel ? 'border-mint-200 bg-mint-200 text-ink-900' : 'border-ink-500 text-ink-200 hover:border-ink-300'}`}>
-              {s.title}
+              {tr(s.title)}
             </button>
           ))}
         </div>
-        <p className="mt-6 rounded-xl border border-ink-600 bg-ink-900/70 p-5 text-sm leading-relaxed text-ink-200">{c.input}</p>
+        <p className="mt-6 rounded-xl border border-ink-600 bg-ink-900/70 p-5 text-sm leading-relaxed text-ink-200">{tr(c.input)}</p>
       </div>
       <div>
-        <p className="meta mb-3">Contenu produit</p>
+        <p className="meta mb-3">{tr("Contenu produit")}</p>
         <article className="rounded-xl border border-ink-600 bg-ink-900/70 p-5">
-          <h3 className="display text-xl text-ink-50">{c.out.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink-200">{c.out.body}</p>
+          <h3 className="display text-xl text-ink-50">{tr(c.out.title)}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-ink-200">{tr(c.out.body)}</p>
           <p className="mt-3 flex flex-wrap gap-2">
             {c.out.tags.map((t) => (
-              <span key={t} className="rounded bg-mint-200/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-mint-200">{t}</span>
+              <span key={t} className="rounded bg-mint-200/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-mint-200">{tr(t)}</span>
             ))}
           </p>
         </article>
-        <Disclaimer tone="champagne">Exemples rédigés à l’avance. Dans la vraie vie, cette étape est un appel LLM avec un prompt système - voir PulseMind.</Disclaimer>
+        <Disclaimer tone="champagne">{tr("Exemples rédigés à l’avance. Dans la vraie vie, cette étape est un appel LLM avec un prompt système - voir PulseMind.")}</Disclaimer>
       </div>
     </div>
   );
@@ -322,21 +320,17 @@ export default function AiLab() {
   return (
     <div className="fg-lab-page fg-ai-page pb-24 pt-28 md:pt-36">
       <div className="shell">
-        <Link to="/lab" className="meta inline-flex items-center gap-2 text-ink-300 transition-colors hover:text-ink-50">
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Retour aux démos
-        </Link>
+        <Link to="/" className="meta inline-flex items-center gap-2 text-ink-300 transition-colors hover:text-ink-50">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden />{tr(" Retour au portfolio")}</Link>
         <header className="mt-8">
-          <p className="meta text-mint-200">Applied AI Lab - simulations interactives</p>
-          <h1 className="display mt-4 text-[clamp(2.2rem,5.5vw,4.25rem)] leading-[1.02] text-ink-50">
-            Le besoin métier d’abord, <span className="text-mint-200">l’IA ensuite.</span>
+          <p className="meta text-mint-200">{tr("Applied AI Lab - simulations interactives")}</p>
+          <h1 className="display mt-4 text-[clamp(2.2rem,5.5vw,4.25rem)] leading-[1.02] text-ink-50">{tr("Le besoin métier d’abord, ")}<span className="text-mint-200">{tr("l’IA ensuite.")}</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-200">
-            Cinq démonstrations du même réflexe : partir d’un problème opérationnel, le structurer, puis montrer où l’IA apporte réellement quelque chose. Sans clé API, tout tourne en local.
-          </p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-200">{tr("Cinq démonstrations du même réflexe : partir d’un problème opérationnel, le structurer, puis montrer où l’IA apporte réellement quelque chose. Sans clé API, tout tourne en local.")}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Disclaimer tone="champagne">Simulations locales à scénarios prédéfinis - aucune génération IA en direct, aucun texte envoyé à un serveur.</Disclaimer>
+            <Disclaimer tone="champagne">{tr("Simulations locales à scénarios prédéfinis - aucune génération IA en direct, aucun texte envoyé à un serveur.")}</Disclaimer>
           </div>
-          <nav aria-label="Démonstrations" className="mt-8 flex flex-wrap gap-2">
+          <nav aria-label={tr("Démonstrations")} className="mt-8 flex flex-wrap gap-2">
             {[
               ['#besoin', 'Besoin → spécifications'],
               ['#workflow', 'Workflow automatisé'],
@@ -346,36 +340,34 @@ export default function AiLab() {
               ['#compatibilite', 'Analyse d’offre'],
             ].map(([to, label]) => (
               <a key={to} href={to} className="rounded-lg border border-ink-500 px-4 py-1.5 text-xs text-ink-100 transition-colors hover:border-mint-200/60 hover:text-ink-50">
-                {label}
+                {tr(label)}
               </a>
             ))}
           </nav>
         </header>
 
-        <SectionFrame id="besoin" index="01" title={<>Structurer un besoin <span className="text-mint-200">en spécifications.</span></>}>
+        <SectionFrame id="besoin" index="01" title={tr(<>Structurer un besoin <span className="text-mint-200">en spécifications.</span></>)}>
           <NeedsDemo />
         </SectionFrame>
 
-        <SectionFrame id="workflow" index="02" title={<>Un workflow automatisé, <span className="text-mint-200">étape par étape.</span></>}>
+        <SectionFrame id="workflow" index="02" title={tr(<>Un workflow automatisé, <span className="text-mint-200">étape par étape.</span></>)}>
           <WorkflowDemo />
         </SectionFrame>
 
-        <SectionFrame id="extraction" index="03" title={<>Du texte libre <span className="text-mint-200">aux données exploitables.</span></>}>
+        <SectionFrame id="extraction" index="03" title={tr(<>Du texte libre <span className="text-mint-200">aux données exploitables.</span></>)}>
           <ExtractionDemo />
         </SectionFrame>
 
-        <SectionFrame id="documents" index="04" title={<>Analyser un document <span className="text-mint-200">en trois secondes.</span></>}>
+        <SectionFrame id="documents" index="04" title={tr(<>Analyser un document <span className="text-mint-200">en trois secondes.</span></>)}>
           <DocDemo />
         </SectionFrame>
 
-        <SectionFrame id="contenu" index="05" title={<>D’une demande floue <span className="text-mint-200">à un contenu prêt à publier.</span></>}>
+        <SectionFrame id="contenu" index="05" title={tr(<>D’une demande floue <span className="text-mint-200">à un contenu prêt à publier.</span></>)}>
           <ContentDemo />
         </SectionFrame>
 
-        <SectionFrame id="compatibilite" index="06" title={<>Analyse de compatibilité <span className="text-mint-200">avec une offre d’emploi.</span></>}>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-200">
-            Les recruteurs peuvent coller une annonce : le moteur compare ses attentes au référentiel public de ce portfolio, avec la méthode et ses limites expliquées. Les textes saisis ne sont jamais envoyés ni conservés - tout est calculé dans votre navigateur.
-          </p>
+        <SectionFrame id="compatibilite" index="06" title={tr(<>Analyse de compatibilité <span className="text-mint-200">avec une offre d’emploi.</span></>)}>
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-200">{tr("Les recruteurs peuvent coller une annonce : le moteur compare ses attentes au référentiel public de ce portfolio, avec la méthode et ses limites expliquées. Les textes saisis ne sont jamais envoyés ni conservés - tout est calculé dans votre navigateur.")}</p>
           <div className="mt-6">
             <JobMatchAnalyzer />
           </div>

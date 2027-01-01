@@ -1,7 +1,12 @@
 // Both layers share the portrait's coordinate system (feet at y=600).
-export function powerField(el:HTMLElement,progress:()=>number){
+export function powerField(el:HTMLElement,progress:()=>number,desktop:boolean){
  const flame=el.querySelector<HTMLCanvasElement>('.plasma')!
  const arcs=el.querySelector<HTMLCanvasElement>('.discharge')!
+ // The soft plume is stretched by CSS. Keep the crisp arc layer separate.
+ flame.width=desktop?156:240
+ flame.height=desktop?182:280
+ arcs.width=desktop?720:1080
+ arcs.height=desktop?840:1260
  const back=flame.getContext('2d'),front=arcs.getContext('2d')
  if(!back||!front)return ()=>{}
  const night=()=>document.body.classList.contains('day')?0:1
@@ -137,6 +142,8 @@ export function powerField(el:HTMLElement,progress:()=>number){
      c.beginPath();c.ellipse(x,y,.6+noise[i]*1.3,1+noise[i]**4*12,side*.26,0,Math.PI*2);c.fill()
    }
  }
+ // On desktop the two energy canvases keep their final frame during the exit.
+ // Resume the very same effect when scrolling back to the portrait.
  let raf=0,last=0
  function tick(now:number){
    if(now-last>32){last=now;paint(now*.001)}
@@ -144,8 +151,8 @@ export function powerField(el:HTMLElement,progress:()=>number){
  }
  const observer=new IntersectionObserver(([entry])=>{
    cancelAnimationFrame(raf)
-   if(entry.isIntersecting)raf=requestAnimationFrame(tick)
- })
- observer.observe(flame)
+   if(entry.isIntersecting&&(!desktop||entry.intersectionRatio>=.5))raf=requestAnimationFrame(tick)
+ },{threshold:desktop?[0,.5]:0})
+ observer.observe(desktop?el.querySelector('.orbit-stage')!:flame)
  return ()=>{observer.disconnect();cancelAnimationFrame(raf)}
 }

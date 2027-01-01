@@ -1,0 +1,362 @@
+@media screen{
+body:has(.portfolio-shell){
+ --surface:#0b0c10;--tone:#f7f8fb;--sub:#c0c2cc;--card:#1b1d24;--stroke:#fff3;
+ --warm:#ff643f;--line:#ff7253;--glow:#44251f;--paper:#121318;--ink:#120f10;
+ --halo:rgba(255,66,34,.2);--panel:#17181f;--film:#ff502b;--field:#0e1015;
+ --fg-mint:var(--warm);--button:#ff6746;--button-text:#100d0b;--glass:233,235,255
+}
+body.day:has(.portfolio-shell){
+ --surface:#f3f4f6;--tone:#11121a;--sub:#494d5c;--card:#fff;--stroke:#16192536;
+ --warm:#bf2e0c;--line:#b12a10;--glow:#ffd6c9;--paper:#e5e7ee;--ink:#fff;
+ --panel:#e5e7ee;--film:#ff502b;--field:#f4f5f8;--halo:rgba(248,66,22,.15);
+ --fg-mint:var(--warm);--button:#ba2c10;--button-text:white;--glass:30,31,42
+}
+.portfolio-shell .folio{color:var(--tone)}
+.folio .opening{position:relative;isolation:isolate}
+.portfolio-shell .folio .intro{
+ height:max(100svh,700px);min-height:0;padding:0;display:block;position:sticky;top:0;
+ background:transparent;
+ color:var(--tone);mask:none
+}
+.folio .intro:after{display:none}
+.folio .intro .silk{
+ background:none;filter:none;opacity:1;mask:none;inset:0 -4%;z-index:-1;pointer-events:none
+}
+.silk-drift{position:absolute;inset:-1% -11% -4% -1%;will-change:transform}
+.silk-drift:before,.silk-drift:after{content:'';position:absolute;inset:0}
+.silk-drift:before{background:url('/images/satin.webp') 50% 50% / 100% 100% no-repeat #af897e;
+ background-blend-mode:luminosity}
+.day .silk-drift:before{filter:invert(1) hue-rotate(180deg);opacity:.69}
+.silk-drift:after{background:linear-gradient(to left,var(--surface),transparent 12%),
+ linear-gradient(to top,var(--surface) 3%,transparent 33%),linear-gradient(to right,var(--surface),transparent 46%)}
+.folio .intro .hero-right:before{content:'';position:absolute;inset:-48% -26%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,var(--surface) 18%,transparent 73%);opacity:1}
+.intro .intro-copy{position:absolute;width:100%;height:100%;inset:0;z-index:2}
+.portfolio-shell .folio .intro .intro-copy h1{
+ display:flex;justify-content:space-between;align-items:center;width:92%;position:absolute;
+ left:4%;top:15.5%;margin:0;font-size:15.1vw;letter-spacing:-.061em;line-height:.96;font-weight:660;white-space:nowrap
+}
+@media(min-width:901px){
+ .folio .intro .family{position:relative;isolation:isolate}
+ .folio .intro .family:before{content:'';position:absolute;inset:-26% -7%;z-index:-1;
+  background:radial-gradient(ellipse at 60% 50%,var(--surface) 16%,transparent 71%);opacity:.77}
+ .folio .intro .family{text-shadow:0 3px 22px color-mix(in srgb,var(--surface) 68%,transparent)}
+}
+.folio .intro .pass-zone{position:absolute;left:45.7%;top:0;width:0;height:100%;margin:0;
+ --w:min(23.5vw,35svh,460px);--drop:max(32%,min(22vw,40%));z-index:3}
+.folio .intro .pendulum{transform:rotate(var(--tilt,-8deg))}
+.folio .intro .strap{height:100%;font-size:calc(var(--w)*.044);mask:none;color:#fff;letter-spacing:.14em;
+ background:repeating-linear-gradient(45deg,#29020b26 0 1px,transparent 1px 3px),linear-gradient(90deg,#942107,#ff7851 9%,#f23e10 27%,#f94216 82%,#ff7b5c 95%,#731806)}
+.folio .intro .pass-side{background:linear-gradient(115deg,#fff,#e3e5e9 74%,#f0f3f7);color:#15151a}
+.folio .pass-title>span,.folio .reverse b{color:#ef421c}
+.pass-side.front .id-photo{position:relative}
+.badge-open{
+ position:absolute;bottom:4%;inset-inline:4%;padding:2.1cqw 0;
+ background:white;color:#bc350e;border-radius:1.55cqw;
+ font:750 6.05cqw/1.1 'Inter Tight Variable',sans-serif;
+ letter-spacing:-.025em;text-align:center;white-space:nowrap;overflow:hidden;
+ box-shadow:0 1cqw 4cqw #35140430;z-index:1
+}
+.badge-open::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(112deg,transparent 30%,#ff7b4221 40%,#fff9 50%,#ff7b4221 60%,transparent 70%);
+ transform:translateX(-110%)
+}
+@media(prefers-reduced-motion:no-preference){
+ .pass[aria-pressed=false] .badge-open::after{animation:badge-glint 4.8s ease-in-out infinite}
+ @keyframes badge-glint{0%,55%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
+}
+.folio .intro .pass-hint{top:calc(var(--drop) + var(--w)*1.38 + 4svh);left:3vw;opacity:.82;margin:0}
+.folio .hero-left,.folio .hero-right{position:absolute;top:60%;width:29%;translate:0 -6%;text-align:left}
+.folio .hero-left{left:5%;width:31%}
+.folio .hero-right{right:4%;max-width:480px}
+.folio .intro .available{
+ width:fit-content;max-width:100%;padding:8px 13px;border-radius:20px;
+ border:1px solid var(--availability-border,#a96248);
+ background:var(--availability-bg,#3a211b);
+ font-size:clamp(11px,.82vw,15px);letter-spacing:.025em;text-transform:none;font-weight:650;
+ box-shadow:0 0 16px var(--availability-glow,#ff74482b);
+ animation:availability-glow 4.5s ease-in-out infinite;
+}
+body.day .folio .intro .available{
+ --availability-ink:#86290f;--availability-border:#d08b75;
+ --availability-bg:#fff0e8;--availability-glow:#bf411d21;
+}
+@keyframes availability-glow{
+ 50%{box-shadow:0 0 25px 3px var(--availability-glow,#ff74482b)}
+}
+@media(prefers-reduced-motion:reduce){
+ .folio .intro .available{animation:none}
+}
+.portfolio-shell .folio .intro .available{color:var(--availability-ink,#ffd7c6)}
+.folio .intro .available i{background:currentColor;flex:none}
+.folio .intro .job{font-size:clamp(24px,3vw,59px);letter-spacing:-.05em;line-height:1.04;margin:17px 0 0;font-weight:550}
+.folio .intro .job span{color:var(--warm)}
+.folio .intro .lead{font-size:clamp(15px,1.3vw,24px);letter-spacing:-.018em;line-height:1.43;margin:0;color:var(--sub)}
+.folio .intro .actions{margin-top:22px;gap:22px}
+.folio .intro .actions .crystal{color:var(--ink)!important;background:var(--warm)!important;border:0;box-shadow:0 6px 32px var(--halo);font-weight:650}
+.folio .intro .intro-foot{position:absolute;inset:auto 5% 3.5%;padding:0;z-index:2;color:var(--sub)}
+@media(min-aspect-ratio: 19/10) and (min-width:901px){
+ .portfolio-shell .folio .intro .intro-copy h1{top:12%;font-size:14.5vw}
+ .folio .hero-left,.folio .hero-right{top:65%}
+ .portfolio-shell .folio .intro{height:max(100svh,710px,47vw)}
+}
+@media(max-width:900px){
+ .portfolio-shell .folio .intro{height:max(1030px,125svh);top:min(-30svh,calc(100svh - 1030px))}
+ .portfolio-shell .folio .intro .intro-copy h1{top:92px;left:6%;width:88%;font-size:15vw}
+ .folio .intro .pass-zone{--w:min(49vw,248px);--drop:clamp(180px,41vw,260px);left:43.5%;height:65%}
+ .folio .intro .pass-hint{top:calc(var(--drop) + var(--w)*1.38 + 32px);left:9vw}
+ .folio .intro .intro-copy {
+   --copy-start:calc(clamp(180px,41vw,260px) + min(67.62vw,342px) + 88px);
+   display:flex;flex-direction:column;align-items:center;
+   padding-top:var(--copy-start);gap:22px;
+ }
+ .folio .intro :is(.hero-left,.hero-right){position:relative;inset:auto;translate:none;width:88%;text-align:center;flex:none}
+ .folio .intro .hero-right:before{display:none}
+ .folio .intro .available{justify-content:center;margin-inline:auto;text-align:left}
+ .folio .intro .job{font-size:clamp(27px,8.2vw,34px);margin-top:12px}
+ .folio .intro .lead{max-width:36em;margin:auto;font-size:15px}
+ .folio .intro .actions{justify-content:center;margin-top:16px}
+ .folio .intro .intro-foot{font-size:9px}
+ .folio .intro .silk{top:-12%;height:86%}
+}
+@media(max-width:580px){
+ .portfolio-shell .folio .intro .intro-copy h1{display:block;top:88px;line-height:.83;font-size:26.3vw;letter-spacing:-.062em}
+ .folio .intro .family{display:block;text-align:right}
+ .folio .intro .pass-zone{height:65%;top:calc(89px + 41vw);--drop:53px;--w:min(44vw,214px);left:44%}
+ .folio .intro .pass-zone .strap{height:85px;font-size:0;mask-image:linear-gradient(transparent,black 65%)}
+ .folio .intro .pass-hint{top:calc(84px + var(--w)*1.38);font-size:9px}
+ .portfolio-shell .folio .intro{--baseline:calc(228px + 41vw + min(60.72vw,296px));height:calc(var(--baseline) + 390px);top:min(0px,calc(100svh - var(--baseline) - 390px))}
+ .folio .intro .intro-copy{--copy-start:var(--baseline);gap:17px}
+ .folio .intro .available{padding:7px 10px;gap:8px;font-size:clamp(9px,2.7vw,12px);letter-spacing:0}
+ .folio .intro .intro-foot{font-size:8px;bottom:22px}
+}
+@media(min-width:581px) and (max-width:900px){
+ .portfolio-shell .folio .intro{height:max(100svh,1130px);top:min(0px,calc(100svh - 1130px))}
+}
+
+.folio .opening .sg-heading{
+ position:relative;z-index:5;height:56svh;padding:0 5vw;pointer-events:none;
+ color:var(--tone);text-align:center;align-items:center;justify-content:center
+}
+.folio .project-title{position:relative}
+.folio .project-title>span{display:flex;align-items:center;justify-content:center;gap:14px;font:550 11px/1.5 'JetBrains Mono Variable',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--line)}
+.folio .project-title>span:before,.folio .project-title>span:after{content:'';height:1px;width:32px;background:currentColor;opacity:.5}
+.folio .opening .project-title h2{color:inherit;font-size:clamp(38px,7vw,128px);font-weight:550;letter-spacing:-.055em;line-height:1.04;margin:16px 0 0;text-shadow:0 0 32px var(--surface)}
+.folio .project-title h2 span{color:var(--warm)}
+.folio .scene-depth{position:fixed;inset:0;z-index:11;overflow:hidden;pointer-events:none}
+.map-gate{position:absolute;top:50%;left:71%;translate:-50% -50%;width:115vmax;aspect-ratio:1;border:1px solid var(--warm);
+ border-radius:50%;display:grid;place-items:center;opacity:0;background:repeating-radial-gradient(circle,transparent 0 5%,var(--halo) 5% 5.12%),radial-gradient(var(--surface) 30%,var(--panel) 59%,var(--film));overflow:hidden}
+.map-gate i{position:absolute;height:100%;border:1px solid var(--line);border-radius:50%;rotate:24deg}
+.folio .orbit-stage{background:radial-gradient(ellipse at 50% 70%,var(--halo),transparent 52%)}
+.portfolio-shell .folio .orbit-name{color:color-mix(in srgb,var(--warm) 68%,var(--tone))}
+.portfolio-shell .folio .orbit-halo{background:radial-gradient(ellipse,var(--halo),transparent 67%)}
+.portfolio-shell .folio .history{padding-top:0}
+.portfolio-shell .folio #apropos{
+ position:relative;color:var(--tone);padding:13svh 0 7svh;text-align:center
+}
+.portfolio-shell .folio #apropos h2{
+ color:inherit!important;text-shadow:none;margin-top:16px;
+ font-size:clamp(72px,8.7vw,165px);font-weight:550;letter-spacing:-.055em
+}
+.folio .interview .interview-inner{--warm:inherit;--glass:inherit;--fg-mint:inherit;background:transparent;color:var(--tone)}
+.portfolio-shell .folio :is(.sg-label,.direct-mail,.direct-call,.fg-contact-mobility svg,.fg-kicker span,.fg-ask-symbol,.fg-ask-more){color:var(--warm)!important}
+body .portfolio-shell .folio :is(.fg-ask-window,#contact .fg-message-form){
+ background:linear-gradient(135deg,color-mix(in srgb,var(--card) 92%,var(--tone)),var(--paper))!important;
+ border:1px solid var(--stroke)!important;box-shadow:inset 0 1px #ffffff18,0 30px 84px -50px #0007!important
+}
+body .portfolio-shell .folio :is(#assistant,#contact) :is(.fg-ask-question,.fg-ask-composer,input:not([type=checkbox]),textarea,select,.fg-ask-toolbar button){
+ background:var(--field)!important;color:var(--tone)!important;border-color:var(--stroke)!important;accent-color:var(--warm)
+}
+body .portfolio-shell .folio #assistant .fg-ask-composer textarea{background:transparent!important}
+body .portfolio-shell .folio :is(#assistant,#contact) :is(input,textarea)::placeholder{color:var(--sub)}
+body .portfolio-shell .folio :is(#assistant,#contact) :is(.fg-ask-mode i,.fg-contact-status i,.fg-ask-symbol,.fg-ask-composer button,.fg-message-form button[type=submit],.fg-about-cta-primary),
+body .portfolio-shell .fg-global-footer .shell a.fg-about-cta-primary.fg-about-cta,body .portfolio-shell .folio .sg-case .actions a.demo-launch{
+ color:var(--ink)!important;background:var(--warm)!important;border-color:transparent!important;box-shadow:0 4px 24px var(--halo)!important
+}
+body .portfolio-shell .folio :is(#assistant,#contact) :is(.fg-ask-symbol,.fg-ask-composer button,.fg-message-form button[type=submit],.fg-about-cta-primary) *,
+body .portfolio-shell .fg-global-footer .shell a.fg-about-cta-primary.fg-about-cta *{color:inherit!important}
+body .portfolio-shell .fg-global-footer,body .portfolio-shell .folio #contact{color:var(--tone)!important;background:var(--surface)!important}
+body .portfolio-shell .folio #contact .fg-about-cta-secondary,body .portfolio-shell .fg-global-footer a.fg-about-cta-secondary{background:var(--card)!important;color:var(--tone)!important}
+body .portfolio-shell :is(.fg-global-footer,#contact) .fg-about-linkedin{color:var(--surface)!important;background:var(--tone)!important}
+body .portfolio-shell .folio #contact *{accent-color:var(--warm)}
+@media(max-width:900px){
+ .map-gate{left:50%}
+ .folio .opening .sg-heading{height:45svh}
+ .folio .opening .project-title h2{font-size:10vw}
+ .folio .project-title>span{font-size:10px}
+
+
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-depth{display:none}
+ .portfolio-shell .folio .intro{position:relative;top:auto}
+ .folio .opening .sg-heading{margin-top:0}
+
+}
+
+.portfolio-shell .folio #assistant .fg-ask-window :is(.fg-ask-mode,.fg-ask-answer,.fg-ask-answer ul,.fg-ask-suggestions button strong,.fg-ask-welcome-heading h3){color:var(--tone)!important}
+.portfolio-shell .folio #assistant .fg-ask-window :is(.fg-ask-answer-label,.fg-ask-references a,.fg-ask-loading svg,.fg-ask-more span,.fg-ask-suggestions button small,.fg-ask-suggestions button svg){color:var(--line)!important}
+.portfolio-shell .folio #assistant .fg-ask-window :is(.fg-ask-suggestions button,.fg-ask-references a,.fg-ask-answer-icon){
+ background:var(--field)!important;color:var(--line)!important;border-color:var(--stroke)!important;outline-color:var(--warm)}
+.portfolio-shell .folio #assistant .fg-ask-window :is(.fg-ask-suggestions button,.fg-ask-references a):hover{background:var(--halo)!important;border-color:var(--warm)!important}
+.portfolio-shell .folio #assistant .fg-ask-loading i{background:var(--warm)}
+.portfolio-shell .folio #contact .fg-contact-status span{color:var(--tone)!important}
+.portfolio-shell .folio #contact .fg-about-cta{border-radius:48px}
+.portfolio-shell .folio :is(.hero-left,.hero-right){max-width:31vw}
+@media(max-width:900px){.portfolio-shell .folio :is(.hero-left,.hero-right){max-width:none}}
+
+/* The number of illuminated strokes duplicates the written level. */
+.portfolio-shell .folio .immersion .proof .mastery{
+ display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+ color:var(--line)!important;font-size:12px;font-weight:550
+}
+.mastery>span{display:flex;align-items:center;gap:3px}
+.mastery i{display:block;width:4px;height:13px;border-radius:4px;background:var(--line)!important;transform:skewX(-11deg)}
+body .portfolio-shell .folio .immersion :is(.skill-nav,.choices) button[aria-pressed=true]{
+ color:var(--button-text)!important;background:var(--button)!important;border-color:transparent!important
+}
+body .portfolio-shell .folio .immersion .choices button:not([aria-pressed=true]){color:var(--tone)!important}
+
+/* Mirror the opening light from the left. No running animation under the footer links. */
+.portfolio-shell .fg-global-footer{isolation:isolate;overflow:clip}
+.portfolio-shell .fg-global-footer:before{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+ transform:scaleX(-1);background:url('/images/satin.webp') 50% 50% / 100% 100% no-repeat #af897e;
+ background-blend-mode:luminosity;opacity:.81;
+ mask-image:linear-gradient(to top,transparent,#000 17%,#000 85%,transparent),linear-gradient(to left,#000,transparent 83%);
+ mask-composite:intersect
+}
+.day .portfolio-shell .fg-global-footer:before{filter:invert(1) hue-rotate(180deg);opacity:.57}
+.portfolio-shell .fg-global-footer .shell{position:relative}
+.portfolio-shell .fg-global-footer .shell>div:first-child>div:first-child{position:relative;isolation:isolate}
+.portfolio-shell .fg-global-footer .shell>div:first-child>div:first-child:before{
+ content:'';position:absolute;inset:-12% 0 -12% -14%;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 42% 49%,var(--surface) 17%,transparent 73%)
+}
+@media(max-width:900px){
+ .portfolio-shell .fg-global-footer:before{height:min(430px,62%);background-size:140% 100%;background-position:right}
+}
+@media(min-width:901px){
+ .portfolio-shell .folio .orbit-stage{mask-image:none;background:radial-gradient(ellipse 42% 47% at 50% 53%,var(--halo),transparent 99%)}
+ .portfolio-shell .folio .orbit-stage .orbit-halo{background:radial-gradient(ellipse 48% 48% at center,var(--halo),transparent 100%)}
+ .portfolio-shell .folio .orbit-stage .orbit-person :is(img,.stance){filter:none;transition:none}
+ .portfolio-shell .folio .orbit-person:after{opacity:.52}
+ .portfolio-shell .folio .orbit-path .satellite span{
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--tone)
+ }
+}
+
+
+.question-cover,.question-runway{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .folio .interview{--reveal:102svh;scroll-margin-top:calc(-1 * var(--reveal) - 88px)}
+ .question-pin{position:sticky;top:0;isolation:isolate}
+ .question-runway{display:block;height:var(--reveal);pointer-events:none}
+ .question-cover{
+   position:absolute;inset:0;z-index:3;display:grid;place-items:center;overflow:hidden;
+   background:var(--tone);color:var(--surface);pointer-events:none
+ }
+ .question-dust{position:absolute;inset:0 auto auto 0;width:100%;height:100svh;pointer-events:none}
+ .question-word{
+   position:absolute;top:50svh;translate:0 -50%;white-space:nowrap;line-height:1;
+   font-weight:610;letter-spacing:-.055em;font-size:min(15.6vw,29svh)
+ }
+ .question-i{position:relative}
+ .question-dot{
+   position:absolute;width:.137em;aspect-ratio:1;border-radius:50%;
+   left:calc(50% + .027em);translate:-50% 0;bottom:.85em;background:var(--film)
+ }
+ .folio .interview{position:relative}
+ /* These panels have an opaque fill, so a backdrop blur does not affect their appearance. */
+ body .portfolio-shell .folio :is(.fg-ask-window,#contact .fg-message-form){
+   -webkit-backdrop-filter:none;backdrop-filter:none
+ }
+ .portfolio-shell .folio .map-gate{will-change:transform,opacity}
+ .fg-case-next-wrap .next-mark{transition:none!important}
+}
+
+/* The page owns vertical scrolling, including while a field is focused. */
+.portfolio-shell .folio #contact :is(form,input,textarea,select,button,label),
+.portfolio-shell .folio #assistant :is(.fg-ask-window,.fg-ask-body,textarea){
+ overscroll-behavior-y:auto;touch-action:manipulation
+}
+.portfolio-shell .folio #contact #cf-message{overflow-y:hidden;min-height:120px;max-height:none;resize:none}
+@supports(field-sizing:content){.portfolio-shell .folio #contact #cf-message{field-sizing:content;height:auto}}
+
+/* Keep the lower particle plane visible. The form itself protects the fields. */
+body .portfolio-shell .folio.motion-ready #contact{background:transparent!important}
+.portfolio-shell .folio .current-field{pointer-events:none}
+body .portfolio-shell .folio #contact .fg-message-form:focus-within{
+ border-color:var(--line)!important;box-shadow:0 0 30px var(--halo),inset 0 1px #fff3!important
+}
+}
+
+/* Labs use the portfolio palette, including chart legends and interactive states. */
+.portfolio-shell .interior .fg-lab-page {
+  --series-a:var(--warm);
+  --series-b:#94adf7;
+  --series-c:#d4d7e1;
+  --series-d:#78839e;
+  --negative:#ff9794;
+  --tint:color-mix(in srgb,var(--warm) 10%,var(--card));
+  --keyline:color-mix(in srgb,var(--warm) 38%,var(--stroke));
+  color-scheme:dark;
+  color:var(--tone);
+  background:radial-gradient(ellipse 66% 590px at 85% 0%,var(--halo),transparent),var(--surface)!important;
+}
+body.day .portfolio-shell .fg-lab-page {
+  color-scheme:light;
+  --series-b:#405eb4;
+  --series-c:#272c39;
+  --series-d:#77829e;
+  --negative:#ac253d;
+}
+.portfolio-shell .fg-lab-page :is(.text-ink-50,.text-ink-100,.text-lavender-200,.text-champagne-200,.text-mint-100,h1,h2,h3,select,textarea,input) {color:var(--tone)}
+.portfolio-shell .fg-lab-page :is(.text-ink-200,.text-ink-300,.text-ink-400,.meta) {color:var(--sub)}
+.portfolio-shell .fg-lab-page :is(.text-mint-200,.text-lavender-300,.text-warning-300,header .meta) {color:var(--warm)}
+.portfolio-shell .fg-lab-page :is(.text-error-300) {color:var(--negative)}
+.portfolio-shell .fg-lab-page .text-success-300 {color:var(--series-b)}
+.portfolio-shell .fg-lab-page :is(.border,.border-t,.border-b,.panel) {border-color:var(--stroke)}
+.portfolio-shell .fg-lab-page .panel {background:var(--card)}
+.portfolio-shell .fg-lab-page :is([class*="bg-ink-9"],textarea,select,input) {background:var(--field)}
+.portfolio-shell .fg-lab-page :is(.bg-ink-500,[class*="bg-ink-600"]) {background:var(--stroke)}
+.portfolio-shell .fg-lab-page :is([class*="bg-lavender-"],[class*="bg-champagne-"]) {background:var(--paper);border-color:var(--stroke)}
+.portfolio-shell .fg-lab-page :is([class*="bg-mint-900"],[class*="bg-mint-200/"],[class*="bg-warning-"]) {background:var(--tint);border-color:var(--keyline)}
+.portfolio-shell .fg-lab-page [class*="bg-error-"] {background:color-mix(in srgb,var(--negative) 10%,var(--card))}
+.portfolio-shell .fg-lab-page [class*="bg-success-"] {background:color-mix(in srgb,var(--series-b) 10%,var(--card))}
+.portfolio-shell .fg-lab-page .bg-mint-200 {background:var(--warm);color:var(--ink);border-color:var(--warm)}
+.portfolio-shell .fg-lab-page .bg-gradient-to-r {background:linear-gradient(90deg,var(--warm),var(--film))}
+.portfolio-shell .fg-lab-page :is(button,a,select,textarea):is(:hover,:focus-visible) {border-color:var(--warm)}
+.portfolio-shell .fg-lab-page :is(button,a):not(.bg-mint-200):hover {color:var(--warm)}
+.portfolio-shell .fg-lab-page :is(select,textarea):focus-visible {outline:2px solid var(--warm);outline-offset:2px}
+.portfolio-shell .fg-lab-page :is(input,textarea)::placeholder {color:var(--sub)}
+.portfolio-shell .fg-lab-page svg text {fill:var(--sub)}
+.portfolio-shell .fg-lab-page .panel svg line {stroke:var(--stroke)}
+.portfolio-shell .interior .fg-lab-page h2 {font:550 clamp(30px,3.8vw,60px)/1.07 'Inter Tight Variable',sans-serif;letter-spacing:-.04em}
+.portfolio-shell .fg-lab-page header nav a {background:var(--card);border-radius:30px}
+.portfolio-shell .fg-lab-page h1,.portfolio-shell .fg-lab-page h2 {text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .portfolio-shell .interior .fg-lab-page h1 {font-size:clamp(38px,11vw,54px)}
+  .portfolio-shell .interior .fg-lab-page header {margin-block:36px}
+  .portfolio-shell .fg-lab-page :is(.grid>*,pre,textarea) {min-width:0}
+}
+
+@media(max-width:900px){
+ .portfolio-shell .folio #apropos h2{font-size:min(14.5vw,82px)}
+ .portfolio-shell .folio .history{padding-inline:4vw}
+ .folio .history .epoch{grid-template-columns:34% minmax(0,1fr);column-gap:4%;min-height:92svh;padding-block:10svh}
+ .folio .history .epoch time{margin:0;font-size:12vw;text-align:center;align-self:center}
+ .folio .history .epoch-copy{overflow-wrap:anywhere}
+ .folio .history .epoch-copy h3{font-size:clamp(22px,6.6vw,45px);line-height:1.04}
+ .folio .history .epoch-copy>.sg-label{gap:7px;letter-spacing:.04em;font-size:clamp(10px,2.4vw,12px);white-space:normal}
+ .history .epoch-copy>.sg-label:before{width:5vw;flex:none}
+ .history .epoch-copy .career-story{padding-left:clamp(10px,2vw,16px)}
+ .history .epoch-copy .career-story h4{font-size:clamp(19px,4.8vw,25px)}
+ .history .epoch-copy :is(h3+p,.career-story p){font-size:clamp(15px,2.8vw,18px);line-height:1.5}
+ .history .credits button{text-align:left;gap:6px;font-size:15px}
+ .history .credits button svg{flex:none}
+ .history .credits li{gap:8px}
+ .history .epoch-copy .actions{gap:8px;flex-wrap:wrap}
+ .history .epoch-copy .actions a{padding:10px 12px;font-size:14px}
+}

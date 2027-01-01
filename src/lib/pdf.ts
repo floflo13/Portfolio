@@ -1,5 +1,6 @@
 export type PdfLine =
-  | { kind: 'text'; text: string; size?: number; bold?: boolean; italic?: boolean; gray?: number; gapBefore?: number; link?: string }
+  | { kind: 'break' }
+  | { kind: 'text'; text: string; size?: number; bold?: boolean; accent?: boolean; italic?: boolean; gray?: number; gapBefore?: number; link?: string }
   | { kind: 'rule'; gapBefore?: number }
   | { kind: 'space'; size: number };
 
@@ -67,6 +68,7 @@ export function buildPdf(lines: PdfLine[], title: string): Blob {
   const put = (content: string) => { page.stream += content; };
 
   for (const line of lines) {
+    if (line.kind === 'break') { flush(); continue; }
     if (line.kind === 'space') {
       y -= line.size;
       continue;
@@ -81,12 +83,14 @@ export function buildPdf(lines: PdfLine[], title: string): Blob {
     const size = line.size ?? 10;
     const font = line.bold ? '/F1' : line.italic ? '/F3' : '/F2';
     const gray = line.gray ?? 0.08;
+    const color = line.link || line.accent
+      ? '0.69 0.16 0.065' : line.bold ? '0.065 0.07 0.102' : [gray,gray,gray].join(' ');
     for (const textLine of wrap(line.text, size, PAGE_W - MARGIN * 2)) {
       if (y < MARGIN + size * 2) flush();
       const encoded = winAnsi(textLine);
-      put(`BT ${font} ${size} Tf ${gray} ${gray} ${gray} rg 1 0 0 1 ${MARGIN} ${y.toFixed(2)} Tm (${encoded}) Tj ET\n`);
+      put(`BT ${font} ${size} Tf ${color} rg 1 0 0 1 ${MARGIN} ${y.toFixed(2)} Tm (${encoded}) Tj ET\n`);
       if (line.link) page.links.push({ x: MARGIN, y: y - size * 0.25, width: Math.min(PAGE_W - MARGIN * 2, textLine.length * size * 0.49), height: size * 1.05, url: line.link });
-      y -= size * LEAD;
+      y -= size >= 24 ? size : size * LEAD;
     }
   }
   flush();
@@ -101,9 +105,9 @@ export function buildPdf(lines: PdfLine[], title: string): Blob {
   const pageRefs: number[] = [];
   pages.forEach((currentPage,pageIndex) => {
     if(title==='CV Florian Guillot'){
-      const ink='0.065 0.18 0.17'
-      currentPage.stream='q '+ink+' rg 0 823 595 19 re f 0.37 0.72 0.55 rg 0 823 150 19 re f Q\n'+
-        currentPage.stream.replace(/(BT \/F1 [0-9.]+ Tf )[^ ]+ [^ ]+ [^ ]+ rg/g,'$1'+ink+' rg')+
+      const ink='0.065 0.07 0.102'
+      currentPage.stream='q '+ink+' rg 0 823 595 19 re f 1 0.392 0.247 rg 0 823 150 19 re f Q\n'+
+        currentPage.stream+
         'BT /F1 8 Tf '+ink+' rg 56 32 Td (FLORIAN GUILLOT     /     BI   DATA   IA) Tj ET\n'+
         'BT /F2 8 Tf '+ink+' rg 508 32 Td (0'+(pageIndex+1)+' / 0'+pages.length+') Tj ET\n'
     }
@@ -148,5 +152,5 @@ export function downloadPdf(lines: PdfLine[], filename: string, title: string) {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
