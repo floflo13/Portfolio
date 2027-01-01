@@ -1,8 +1,13 @@
-import { useMemo, useState } from 'react';
-import { ClipboardPaste, FileText, Info, Trash2 } from 'lucide-react';
-import { analyzeJob, isAnalyzable, countWords, MIN_WORDS_REQUIRED, MAX_CHARS } from '@/lib/jobMatch';
-import type { MatchReport } from '@/lib/jobMatch';
+import { tr, useLanguage } from '@/i18n';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Upload, ChevronLeft, ChevronRight, FileText, LockKeyhole, Pencil, RotateCcw, ScanLine } from 'lucide-react';
+import { analyzeJob, countWords, MAX_CHARS, MIN_WORDS_REQUIRED, type MatchReport } from '@/lib/jobMatch';
+import { englishSummary, englishRequirement } from '@/lib/jobEnglish';
+import type { MatchStatus } from '@/data/jobLexicon';
+import { readOffer } from '@/lib/readOffer';
+import { MatchGalaxy } from './MatchGalaxy';
+import './jobMatch.css';
 
 const SAMPLES: { title: string; text: string }[] = [
   {
@@ -27,186 +32,242 @@ const SAMPLES: { title: string; text: string }[] = [
   },
 ];
 
-const STATUS_STYLE = {
-  match: { label: 'Démontré', cls: 'border-success-300/40 bg-success-900/30 text-success-300' },
-  transfer: { label: 'Transférable', cls: 'border-warning-500/40 bg-warning-900/30 text-warning-300' },
-  gap: { label: 'Non démontré', cls: 'border-error/40 bg-error-900/30 text-error-300' },
-} as const;
+const categories = {
+  match: 'Démontrées',
+  transfer: 'Transférables',
+  gap: 'Non démontrées',
+};
+const statusLabel = { match: 'Démontrée', transfer: 'Transférable', gap: 'Non démontrée' };
+const groups = Object.keys(categories) as MatchStatus[];
+const PAGE_SIZE = 7;
 
-export function JobMatchAnalyzer() {
-  const [text, setText] = useState('');
-  const [report, setReport] = useState<MatchReport | null>(null);
-  const [touched, setTouched] = useState(false);
+function EvidenceMap({ report }: { report: MatchReport }) {
+  const lang=useLanguage();
+  const [filter, setFilter] = useState<MatchStatus | 'all'>('all');
+  const [selected, setSelected] = useState(0);
+  const [focused, setFocused] = useState(false);
+  function select(index:number) {
+    setSelected(index);
+    setFocused(true);
+  }
+  const items = report.concepts.filter(item => filter === 'all' || item.status === filter);
+  const current = items[selected];
+  const start = Math.floor(selected / PAGE_SIZE) * PAGE_SIZE;
+  const visible = items.slice(start, start + PAGE_SIZE);
+  const slot = selected - start;
+  const pages = Math.ceil(items.length / PAGE_SIZE);
 
-  const words = useMemo(() => countWords(text), [text]);
-  const ok = isAnalyzable(text);
+  function show(next: MatchStatus | 'all') {
+    setFilter(next);
+    setSelected(0);
+    setFocused(false);
+  }
 
-  return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <div>
-        <label htmlFor="jm-input" className="meta mb-2 block">
-          Collez l’offre d’emploi ({words} / {MIN_WORDS_REQUIRED} mots min.)
-        </label>
-        <textarea
-          id="jm-input"
-          rows={9}
-          value={text}
-          onChange={(e) => setText(e.target.value.slice(0, MAX_CHARS))}
-          placeholder="Collez ici la description de poste…"
-          className="w-full resize-none rounded-xl border border-ink-500 bg-ink-900/70 p-4 text-sm leading-relaxed text-ink-50 placeholder:text-ink-300 focus:border-mint-200/60 focus:outline-none"
-        />
-        <p className="mt-1.5 text-[11px] text-ink-300">
-          Analyse 100 % locale, dans votre navigateur. Rien n’est envoyé, rien n’est conservé - rechargez la page et tout disparaît.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            disabled={!ok}
-            onClick={() => {
-              setReport(analyzeJob(text));
-              setTouched(true);
-            }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-mint-200 px-5 text-sm font-medium text-ink-900 transition-colors hover:bg-mint-100 disabled:opacity-40"
-          >
-            <ClipboardPaste className="h-4 w-4" aria-hidden /> Analyser l’offre
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setText('');
-              setReport(null);
-              setTouched(false);
-            }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-ink-500 px-4 text-sm text-ink-100 transition-colors hover:border-ink-300"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden /> Effacer
-          </button>
-        </div>
-        {touched && !ok && (
-          <p className="mt-3 text-xs text-warning-300">Il faut au moins {MIN_WORDS_REQUIRED} mots pour une analyse fiable ({words} mot{words > 1 ? 's' : ''} actuellement).</p>
-        )}
-        <div className="mt-6">
-          <p className="meta mb-2 flex items-center gap-2">
-            <FileText className="h-3.5 w-3.5" aria-hidden /> Exemples d’offres fictives
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {SAMPLES.map((s) => (
-              <li key={s.title}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setText(s.text);
-                    setReport(analyzeJob(s.text));
-                    setTouched(true);
-                  }}
-                  className="rounded-lg border border-ink-500 px-3.5 py-1.5 text-xs text-ink-200 transition-colors hover:border-mint-200/60 hover:text-ink-50"
-                >
-                  {s.title}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+  return <>
+    <div className="match-filters" role="group" aria-label={tr("Filtrer les compétences")}>
+      <button type="button" aria-pressed={filter === 'all'} onClick={() => show('all')}>
+        <strong>{tr(report.concepts.length)}</strong>{tr("Toutes")}</button>
+      {groups.map(key => <button key={key} type="button" data-kind={key}
+        aria-pressed={filter === key} disabled={!report.counts[key]} onClick={() => show(key)}>
+        <strong>{tr(report.counts[key])}</strong>{tr(categories[key])}
+      </button>)}
+    </div>
+    <div className="match-columns">
+      <div className="match-visual">
+        <MatchGalaxy score={report.coverage} items={visible} active={slot} focused={focused} onBack={()=>setFocused(false)} onSelect={i => select(start+i)} />
+        {pages > 1 && <div className="match-batches" role="group" aria-label={tr("Groupes de compétences")}>
+          {Array.from({ length: pages }, (_, i) =>
+            <button type="button" key={i} aria-pressed={i * PAGE_SIZE === start} onClick={() => {setSelected(i * PAGE_SIZE);setFocused(false);}}>
+              {tr(i * PAGE_SIZE + 1)} - {tr(Math.min(items.length, (i + 1) * PAGE_SIZE))}
+            </button>)}
+        </div>}
       </div>
-
-      <div aria-live="polite">
-        {report ? (
-          <div className="space-y-5">
-            {/* Coverage */}
-            <div className="panel p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="meta">Couverture des compétences métier</p>
-                {report.coverage != null ? (
-                  <p className="font-mono text-2xl text-ink-50">{report.coverage} %</p>
-                ) : (
-                  <p className="text-xs text-ink-300">non calculée</p>
-                )}
-              </div>
-              {report.coverage != null && (
-                <>
-                  <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-ink-600/40">
-                    <div className="h-full rounded-full bg-gradient-to-r from-lavender-300 to-mint-200 transition-[width] duration-700" style={{ width: `${report.coverage}%` }} />
-                  </div>
-                  <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-300">
-                    <span>{report.counts.match} démontré{report.counts.match > 1 ? 's' : ''}</span>
-                    <span>{report.counts.transfer} transférable{report.counts.transfer > 1 ? 's' : ''}</span>
-                    <span>{report.counts.gap} non démontré{report.counts.gap > 1 ? 's' : ''}</span>
-                  </p>
-                </>
-              )}
-              <p className="mt-3 border-t border-ink-600/60 pt-3 text-[11px] leading-relaxed text-ink-300">
-                Méthode : couverture = (compétences démontrées + 0,5 × transférables) ÷ compétences métier détectées. Non calculée sous 3 compétences détectées. C’est un repère de lecture, pas une probabilité d’embauche ni une évaluation exhaustive.
-              </p>
-            </div>
-
-            {/* Synthesis */}
-            <div className="panel p-5">
-              <p className="meta mb-3">Synthèse argumentée</p>
-              <ul className="space-y-2">
-                {report.synthesis.map((s, i) => (
-                  <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-ink-100">
-                    <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-mint-200" aria-hidden />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Concepts */}
-            <div className="panel p-5">
-              <p className="meta mb-3">Compétences repérées dans l’offre</p>
-              <ul className="space-y-2">
-                {report.concepts.map((c) => (
-                  <li key={c.id} className="rounded-lg border border-ink-600 bg-ink-900/60 p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-sm font-medium text-ink-50">{c.label}</p>
-                      <span className={`rounded border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] ${STATUS_STYLE[c.status].cls}`}>{STATUS_STYLE[c.status].label}</span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-300">{c.evidence}</p>
-                    <p className="mt-1.5 rounded bg-ink-950/60 px-2 py-1 font-mono text-[10px] italic text-ink-400">« {c.excerpt} »</p>
-                    {c.refs && c.refs.length > 0 && (
-                      <p className="mt-2 flex flex-wrap gap-2">
-                        {c.refs.map((r) =>
-                          r.to.startsWith('http') ? (
-                            <a key={r.to} href={r.to} target="_blank" rel="noopener noreferrer" className="text-[11px] text-mint-200 link-underline">{r.label} ↗</a>
-                          ) : (
-                            <Link key={r.to} to={r.to} className="text-[11px] text-mint-200 link-underline">{r.label} →</Link>
-                          ),
-                        )}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Other requirements */}
-            {report.requirements.length > 0 && (
-              <div className="panel p-5">
-                <p className="meta mb-3">Exigences hors compétences</p>
-                <ul className="space-y-2">
-                  {report.requirements.map((r) => (
-                    <li key={r.id} className="rounded-lg border border-ink-600 bg-ink-900/60 p-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-sm font-medium text-ink-50">{r.label}</p>
-                        <span className={`rounded border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] ${STATUS_STYLE[r.status].cls}`}>{STATUS_STYLE[r.status].label}</span>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-ink-300">{r.note}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-ink-500 p-8 text-center">
-            <Info className="h-5 w-5 text-ink-300" aria-hidden />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-300">
-              Collez une offre ou choisissez un exemple fictif : correspondances, transferts possibles, limites - avec les preuves du portfolio.
-            </p>
-          </div>
-        )}
+      <div className="match-reading" data-kind={current.status}>
+        <span aria-hidden="true" className="match-impact"/>
+        <div className="match-pager">
+          <button type="button" aria-label={tr("Compétence précédente")} disabled={selected === 0} onClick={() => select(selected-1)}><ChevronLeft size={17}/></button>
+          <span>{tr(String(selected+1).padStart(2,'0'))} / {tr(String(items.length).padStart(2,'0'))}</span>
+          <button type="button" aria-label={tr("Compétence suivante")} disabled={selected === items.length-1} onClick={() => select(selected+1)}><ChevronRight size={17}/></button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <article key={current.id} data-kind={current.status} className="match-evidence">
+            <span className="match-status">{tr(statusLabel[current.status])}</span>
+            <h3>{tr(current.label)}</h3>
+            <h4>{tr("Dans l’offre")}</h4>
+            <blockquote>« {current.excerpt} »</blockquote>
+            <h4>{tr(current.status === 'gap' ? 'À vérifier en entretien' : 'Dans mon parcours')}</h4>
+            <p>{tr(current.evidence)}</p>
+            {current.refs?.length ? <div className="match-links">
+              {current.refs.map(ref => ref.to.startsWith('http') ?
+                <a key={ref.to} href={ref.to} rel="noreferrer" target="_blank">{tr(ref.label)}</a> :
+                <Link key={ref.to} to={ref.to}>{tr(ref.label)}</Link>)}
+            </div> : null}
+          </article>
+        </div>
       </div>
     </div>
-  );
+    <div className="match-summary">
+      <h3>{tr("Synthèse")}</h3>
+      {(lang==="en" ? englishSummary(report) : report.synthesis).map(line => <p key={line}>{tr(line)}</p>)}
+      <details className="match-method">
+        <summary>{tr("Comment lire le score ?")}</summary>
+        <p>{tr("Chaque compétence démontrée vaut un point, chaque compétence transférable un demi-point. Le total est divisé par le nombre de compétences repérées, tous filtres confondus. Ce taux décrit la couverture de l’offre et ne prédit pas une embauche.")}</p>
+      </details>
+    </div>
+  </>;
+}
+
+export function JobMatchAnalyzer() {
+  const lang=useLanguage();
+  const [text, setText] = useState('');
+  const [report, setReport] = useState<MatchReport | null>(null);
+  const [example, setExample] = useState('');
+  const input = useRef<HTMLTextAreaElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const [fileStatus, setFileStatus] = useState('');
+  const [reading, setReading] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const generation = useRef(0);
+
+  async function importFile(file: File) {
+    const id = ++generation.current;
+    setReading(true);
+    setFileStatus('Lecture en cours…');
+    try {
+      const content = await readOffer(file);
+      if (id !== generation.current) return;
+      setExample('');
+      setText(content.slice(0, MAX_CHARS));
+      setFileStatus(content.length > MAX_CHARS
+        ? 'Seuls les 8 000 premiers caractères ont été importés. Vérifiez le texte avant l’analyse.'
+        : 'Texte importé. Vous pouvez le corriger avant l’analyse.');
+    } catch (error) {
+      if (id === generation.current) setFileStatus(error instanceof Error ? error.message : 'Lecture impossible.');
+    } finally {
+      if (id === generation.current) setReading(false);
+    }
+  }
+
+  function cancelImport() {
+    generation.current++;
+    setReading(false);
+    setFileStatus('');
+  }
+  const summary = useRef<HTMLHeadingElement>(null);
+  const words = countWords(text);
+  const valid = words >= MIN_WORDS_REQUIRED;
+
+  function edit(clear: boolean) {
+    cancelImport();
+    if (clear) {
+      setText('');
+      setExample('');
+    }
+    setReport(null);
+    requestAnimationFrame(() => input.current?.focus({preventScroll:true}));
+  }
+
+  function analyze(value: string) {
+    cancelImport();
+    setReport(analyzeJob(value));
+    requestAnimationFrame(() => {
+      const heading = summary.current;
+      if (!heading) return;
+      heading.focus({preventScroll:true});
+      const title = heading.closest('.offer-scene')?.querySelector('#offer-title') ?? heading;
+      const offset = title.getBoundingClientRect().top - 92;
+      if (Math.abs(offset) > 24) window.scrollBy({top:offset, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+  }
+
+  return <div className="match-tool">
+    {!report ? <form className="match-form" data-dragging={dragging}
+      onDragOver={event => {
+        if (event.dataTransfer.types.includes('Files')) {
+          event.preventDefault();
+          setDragging(true);
+        }
+      }}
+      onDragLeave={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+      }}
+      onDrop={event => {
+        setDragging(false);
+        const file = event.dataTransfer.files[0];
+        if (file) {
+          event.preventDefault();
+          void importFile(file);
+        }
+      }}
+      onSubmit={event => {
+      event.preventDefault();
+      if (valid && !reading) analyze(text);
+    }}>
+      <div className="match-top">
+        <label htmlFor="jm-input"><FileText size={18} aria-hidden="true"/>{tr("Votre offre d’emploi")}</label>
+        <button type="button" disabled={!text && !fileStatus} onClick={() => edit(true)}>{tr("Effacer")}</button>
+      </div>
+      <input type="file" hidden ref={picker} accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        onChange={event => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file) void importFile(file);
+        }}/>
+      <button type="button" className="match-upload" onClick={() => picker.current?.click()}>
+        <Upload size={19} aria-hidden="true"/>
+        <span>{tr("Importer une offre")}<small>{tr("PDF ou Word (.docx) · 10 Mo max.")}</small></span>
+      </button>
+      <p className="match-message" role="status">{tr(fileStatus)}</p>
+      <textarea id="jm-input" ref={input} value={text} maxLength={MAX_CHARS} rows={4}
+        aria-describedby="match-minimum match-privacy" spellCheck={false} autoComplete="off"
+        placeholder={tr("Ou collez ici le texte de l’annonce…")}
+        onPaste={event => {
+          const field = event.currentTarget;
+          const pasted = event.clipboardData.getData('text/plain');
+          const remaining = MAX_CHARS - text.length + field.selectionEnd - field.selectionStart;
+          if (pasted.length <= remaining) return;
+          event.preventDefault();
+          cancelImport();
+          setExample('');
+          setText(text.slice(0, field.selectionStart) + pasted.slice(0, remaining) + text.slice(field.selectionEnd));
+          setFileStatus('Texte tronqué à 8 000 caractères. Vérifiez le contenu avant de lancer l’analyse.');
+        }}
+        onChange={event => { cancelImport(); setText(event.target.value); setExample(''); }}/>
+      <div className="match-submit">
+        <span id="match-minimum">{words}{tr(" mot")}{tr(words !== 1 ? 's' : '')} · {MIN_WORDS_REQUIRED}{tr(" minimum")}{text.length >= MAX_CHARS && <strong>{tr(" · Limite de 8 000 caractères atteinte")}</strong>}
+        </span>
+        <button type="submit" className="match-action" disabled={!valid || reading}><ScanLine size={18} aria-hidden="true"/>{tr("Analyser l’offre")}</button>
+      </div>
+      <fieldset className="match-examples">
+        <legend>{tr("Essayer avec une offre fictive")}</legend>
+        {SAMPLES.map(sample => {
+          const label = sample.title.replace('Offre - ', '');
+          return <button type="button" key={label} onClick={() => {
+            setExample(label);
+            setText(tr(sample.text));
+            analyze(tr(sample.text));
+          }}>{tr(label)}</button>;
+        })}
+      </fieldset>
+      <p id="match-privacy"><LockKeyhole size={14} aria-hidden="true"/>{tr("Analyse locale dans votre navigateur. L’offre reste sur votre appareil.")}</p>
+    </form> : <div className="match-results">
+      <div className="match-toolbar">
+        <h3 ref={summary} tabIndex={-1}>{tr(example || 'Votre offre')}<small>{tr(example ? 'Exemple fictif · ' : '')}{tr(report.wordCount)}{tr(" mots")}</small></h3>
+        <div><button type="button" onClick={() => edit(false)}><Pencil size={15}/>{tr(" Modifier l’offre")}</button>
+          <button type="button" onClick={() => edit(true)}><RotateCcw size={15}/>{tr(" Réinitialiser")}</button></div>
+      </div>
+      {report.coverage === null && <p className="match-note" role="status">
+        {tr(report.concepts.length === 0 ? report.synthesis[0] : 'Moins de trois compétences reconnues. Le détail reste consultable.')}
+        {' '}{tr("Le calcul du score nécessite trois compétences métier reconnues.")}</p>}
+      {report.concepts.length > 0 && <EvidenceMap report={report}/>}
+      {report.requirements.length > 0 && <details className="match-requirements">
+        <summary>{tr("Autres exigences du poste (")}{tr(report.requirements.length)})</summary>
+        {report.requirements.map(req => <div data-kind={req.status} key={req.id}>
+          <strong>{tr(req.label)}</strong><span className="match-status">{tr(statusLabel[req.status])}</span>
+          <p>{lang==="en"?englishRequirement(req):req.note}</p>
+        </div>)}
+      </details>}
+      <Link to="/#contact" className="match-action">{tr("Échanger sur le poste")}</Link>
+    </div>}
+  </div>;
 }

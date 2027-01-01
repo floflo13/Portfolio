@@ -112,13 +112,7 @@
  }
 }
 
-/* Availability and the two live demos share the same pulse. */
-.portfolio-shell .available{color:var(--warm);animation:availability 3.6s ease-in-out infinite}
 .portfolio-shell .available i,.demo-launch::before{flex:none;animation:locator 3.6s ease-in-out infinite}
-@keyframes availability{
- 0%,100%{text-shadow:0 0 2px transparent}
- 50%{text-shadow:0 0 11px color-mix(in srgb,var(--warm) 55%,transparent),0 0 26px color-mix(in srgb,var(--warm) 30%,transparent);color:var(--tone)}
-}
 @keyframes locator{
  0%,100%{box-shadow:0 0 3px currentColor}
  50%{box-shadow:0 0 8px currentColor,0 0 0 5px color-mix(in srgb,currentColor 14%,transparent)}

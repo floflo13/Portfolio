@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { FlaskConical } from 'lucide-react';
 
 export function Disclaimer({ children, tone = 'lavender' }: { children: React.ReactNode; tone?: 'lavender' | 'champagne' | 'mint' }) {
@@ -9,7 +10,7 @@ export function Disclaimer({ children, tone = 'lavender' }: { children: React.Re
   return (
     <p className={`inline-flex items-start gap-2 rounded-lg border px-3 py-2 text-xs leading-relaxed ${tones[tone]}`}>
       <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-      <span>{children}</span>
+      <span>{tr(children)}</span>
     </p>
   );
 }
