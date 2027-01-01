@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 
@@ -34,13 +35,13 @@ export function ButtonLink({
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         {...rest}
       >
-        {children}
+        {tr(children)}
       </a>
     );
   }
   return (
     <Link to={to ?? '/'} className={cls} {...rest}>
-      {children}
+      {tr(children)}
     </Link>
   );
 }
@@ -53,7 +54,7 @@ export function Button({
 }: Common & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button className={`${base} ${variants[variant]} ${className}`} {...props}>
-      {children}
+      {tr(children)}
     </button>
   );
 }

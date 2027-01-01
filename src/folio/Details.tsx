@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import {useState} from 'react'
 import {Plus,Minus} from 'lucide-react'
 const layers={
@@ -11,8 +12,8 @@ export function Focus({slug}:{slug:keyof typeof layers}){
  const [active,set]=useState(false)
  const [label,body]=layers[slug]
  return <div className="focus-detail">
-   <button aria-expanded={active} onClick={()=>set(!active)}>{active?<Minus size={16}/>:<Plus size={16}/>}{label}</button>
-   <div aria-hidden={!active}><p>{body}</p></div>
+   <button aria-expanded={active} onClick={()=>set(!active)}>{active?<Minus size={16}/>:<Plus size={16}/>}{tr(label)}</button>
+   <div aria-hidden={!active}><p>{tr(body)}</p></div>
  </div>
 }
 export function Wave(){

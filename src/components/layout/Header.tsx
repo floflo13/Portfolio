@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+import { LanguageSwitch } from '@/i18n/LanguageSwitch';
 import {Theme} from '@/folio/Theme';
 import { useEffect, useState, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -10,7 +12,8 @@ export const NAV = [
   { id: 'realisations', label: 'Réalisations' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'parcours', label: 'Parcours' },
-  { id: 'assistant', label: 'Assistant IA' },
+  { id: 'assistant', label: 'Questions' },
+  { id: 'compatibilite', label: 'Match Studio' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -32,13 +35,22 @@ function useActiveSection(enabled: boolean) {
   return enabled ? active : null;
 }
 
+function returnToHero() {
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+
 export function Logo() {
+  const {pathname,hash}=useLocation()
   return (
-    <Link to="/" className="group flex items-baseline gap-2.5" aria-label="Florian Guillot - accueil">
+    <Link to="/" onClick={event=>{
+      if(pathname!=='/' || hash || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return
+      event.preventDefault()
+      returnToHero()
+    }} className="group flex items-baseline gap-2.5" aria-label={tr("Florian Guillot - accueil")}>
       <span className="text-[15px] font-semibold tracking-[-0.06em] text-ink-50 transition-colors group-hover:text-mint-200">
         FG<span className="text-mint-200">.</span>
       </span>
-      <span className="meta hidden sm:block">Florian Guillot</span>
+      <span className="meta hidden sm:block">{tr("Florian Guillot")}</span>
     </Link>
   );
 }
@@ -102,9 +114,7 @@ export function Header() {
       <a
         href="#main"
         className="fixed left-4 top-3 z-[60] -translate-y-20 rounded-lg bg-mint-200 px-4 py-2 text-sm font-medium text-ink-900 transition-transform focus:translate-y-0"
-      >
-        Aller au contenu
-      </a>
+      >{tr("Aller au contenu")}</a>
       <header
         data-scroll={scrolled} className={`fg-global-header no-print fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
           scrolled || open ? 'border-ink-600/70 bg-ink-900/85 backdrop-blur-xl' : 'border-ink-600/40 bg-transparent'
@@ -112,7 +122,7 @@ export function Header() {
       >
         <div className="shell flex h-[72px] items-center justify-between gap-6">
           <Logo />
-          <nav aria-label="Navigation principale" className="hidden lg:block">
+          <nav aria-label={tr("Navigation principale")} className="hidden lg:block">
             <ul className="flex items-center gap-6">
               {NAV.slice(1,-1).map((item) => {
                 const on = active === item.id;
@@ -127,7 +137,7 @@ export function Header() {
                           : 'border-transparent text-ink-200 hover:-translate-y-0.5 hover:text-mint-200'
                       }`}
                     >
-                      {item.label}
+                      {tr(item.label)}
                     </Link>
                   </li>
                 );
@@ -135,14 +145,14 @@ export function Header() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            <Theme/><Link className="crystal talk" to="/#contact">Contact <ArrowUpRight size={16}/></Link>
+            <LanguageSwitch/><Theme/><Link className="crystal talk" to="/#contact">Contact <ArrowUpRight size={16}/></Link>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
               className="flex h-11 w-11 items-center justify-center rounded-lg border border-ink-600 text-ink-50 transition-colors hover:border-ink-400 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-label={tr(open ? 'Fermer le menu' : 'Ouvrir le menu')}
             >
               <span aria-hidden className="hamburger"/>
             </button>
@@ -157,20 +167,27 @@ export function Header() {
         if(id.startsWith("/")){navigate(id);return}
         const url=href(id)
         if(location.pathname+location.hash===url){
+          if(id==='top'){returnToHero();return}
           document.getElementById(id)?.scrollIntoView({behavior:reduce?'instant':'smooth'})
         }else navigate(url)
       }}>
-        {open && <motion.div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu"
+        {open && <motion.div id="mobile-menu" role="dialog" aria-modal="true" aria-label={tr("Menu")}
            onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}}
            initial={{backgroundColor:"rgba(11,8,6,0)"}} animate={{backgroundColor:"rgba(11,8,6,.14)"}} exit={{backgroundColor:"rgba(11,8,6,0)",transition:{duration:reduce?0:.49}}}
            transition={{duration:reduce?0:.23}}>
-          <motion.nav aria-label="Navigation mobile"
+          <motion.nav aria-label={tr("Navigation mobile")}
             initial={reduce?false:{scaleX:.13,scaleY:.085,y:-2,opacity:.35}}
             animate={{scaleX:1,scaleY:1,y:0,opacity:1}}
             exit={reduce?undefined:{scaleX:.125,scaleY:.075,opacity:0,transition:{duration:.49,ease:[.62,0,.19,1],opacity:{duration:.18,delay:.31}}}}
             transition={{type:'spring',stiffness:204,damping:25.5,mass:1}}>
-            <div className="glass-brand">FG<span>.</span>
-              <button type="button" className="glass-close" aria-label="Fermer la navigation" onClick={()=>setOpen(false)}><X size={20}/></button>
+            <div className="glass-brand">
+              <Link to="/" aria-label={tr("Florian Guillot - accueil")} onClick={event=>{
+                if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+                event.preventDefault()
+                pending.current='top'
+                setOpen(false)
+              }}>FG<span>.</span></Link>
+              <button type="button" className="glass-close" aria-label={tr("Fermer la navigation")} onClick={()=>setOpen(false)}><X size={20}/></button>
             </div>
             <ul>{NAV.map((item,i)=><motion.li key={item.id}
               initial={reduce?false:{opacity:0,y:-16,scale:.97}}
@@ -183,13 +200,13 @@ export function Header() {
                 pending.current=item.id
                 setOpen(false)
 
-              }}>{item.label}</Link>
+              }}>{tr(item.label)}</Link>
             </motion.li>)}</ul>
             <motion.div className="glass-tools" exit={{opacity:0,transition:{duration:reduce?0:.13}}} initial={{opacity:0}} animate={{opacity:1}} transition={{delay:reduce?0:.26}}>
-              <Link to="/cv" onClick={e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();pending.current="/cv";setOpen(false)}}><FileText size={17}/>Mon CV</Link>
+              <Link to="/cv" onClick={e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();pending.current="/cv";setOpen(false)}}><FileText size={17}/>{tr("Mon CV")}</Link>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><Linkedin size={16}/>LinkedIn</a>
-              <Link to="/lab/bi" onClick={e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();pending.current="/lab/bi";setOpen(false)}}>BI Lab</Link>
-              <Link to="/lab/ia" onClick={e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();pending.current="/lab/ia";setOpen(false)}}>Lab IA</Link>
+              <Link to="/lab/bi" onClick={e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();pending.current="/lab/bi";setOpen(false)}}>{tr("BI Lab")}</Link>
+              <Link to="/lab/ia" onClick={e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();pending.current="/lab/ia";setOpen(false)}}>{tr("Lab IA")}</Link>
             </motion.div>
           </motion.nav>
         </motion.div>}

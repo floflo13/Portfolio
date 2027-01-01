@@ -340,7 +340,7 @@ export const projects: Project[] = [
     flow:[['home','events'],['events','visit']],learnings:['Les visiteurs et les habitués ne cherchent pas la même information.','Une date et une adresse lisibles sur mobile sont essentielles.']
   },
   {
-    slug:'suivi',index:'05',name:'Suivi Église',url:'/suivi/',urlLabel:'Démo interactive',
+    slug:'suivi',index:'05',name:'Suivi Église',url:'/suivi/',urlLabel:'Ouvrir le tableau de bord',
     category:'Data · BI · Application web',role:'Modélisation BI et développement',
     tagline:'Du pointage individuel aux tendances de fréquentation.',
     pitch:'Une application de suivi pour explorer les présences, comparer les périodes et détecter les données manquantes. La démo utilise uniquement des données fictives.',

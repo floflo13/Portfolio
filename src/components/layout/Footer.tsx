@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUp, ArrowUpRight, MapPin } from 'lucide-react';
 import { LINKEDIN_URL, identity } from '@/data/profile';
@@ -9,22 +10,18 @@ export function Footer() {
       <div className="shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
           <div className="space-y-6">
-            <p className="meta">{identity.positioning}</p>
+            <p className="meta">{tr(identity.positioning)}</p>
             <div className="space-y-4">
-              <p className="display max-w-xl text-[clamp(2.1rem,4.6vw,4.1rem)] leading-[0.98] tracking-[-0.06em] text-ink-50">
-                Florian Guillot
-              </p>
+              <p className="display max-w-xl text-[clamp(2.1rem,4.6vw,4.1rem)] leading-[0.98] tracking-[-0.06em] text-ink-50">{tr("Florian Guillot")}</p>
               <p className="max-w-xl text-[15px] leading-7 text-ink-300">
                 <a className="footer-mail" href="mailto:flo.guill@gmail.com">flo.guill@gmail.com</a>
               </p>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#2f3a44] bg-[#10151b] px-3 py-2 text-[12px] text-ink-200">
-                <MapPin className="h-3.5 w-3.5 text-mint-200" aria-hidden />
-                Genève · Suisse romande · Région lyonnaise
-              </div>
+                <MapPin className="h-3.5 w-3.5 text-mint-200" aria-hidden />{tr("Genève · Vaud")}</div>
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link to="/cv" className="fg-about-cta fg-about-cta-primary">
-                <span>Consulter mon CV</span>
+                <span>{tr("Consulter mon CV")}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="fg-about-cta fg-about-cta-secondary">
@@ -36,29 +33,28 @@ export function Footer() {
           </div>
           <div className="footer-map grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div className="rounded-2xl border border-[#262f38] bg-[#0d1217] p-5">
-              <p className="meta mb-4">Réalisations</p>
+              <p className="meta mb-4">{tr("Réalisations")}</p>
               <ul className="space-y-3 text-sm text-ink-200">
                 {projects.map((p) => (
                   <li key={p.slug}>
-                    <Link to={`/projets/${p.slug}`} className="transition-colors hover:text-mint-200">{p.name}</Link>
+                    <Link to={`/projets/${p.slug}`} className="transition-colors hover:text-mint-200">{tr(p.name)}</Link>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="rounded-2xl border border-[#262f38] bg-[#0d1217] p-5">
-              <p className="meta mb-4">Explorer</p>
+              <p className="meta mb-4">{tr("Explorer")}</p>
               <ul className="space-y-3 text-sm text-ink-200">
-                <li><Link to="/lab">Démos interactives</Link></li>
-                <li><Link to="/lab/bi" className="transition-colors hover:text-mint-200">BI Lab</Link></li>
-                <li><Link to="/lab/ia" className="transition-colors hover:text-mint-200">Applied AI Lab</Link></li>
-                <li><Link to="/lab/ia#compatibilite" className="transition-colors hover:text-mint-200">Analyse d’offre</Link></li>
-                <li><Link to="/#assistant" className="transition-colors hover:text-mint-200">Ask Florian</Link></li>
+                <li><Link to="/lab/bi" className="transition-colors hover:text-mint-200">{tr("BI Lab")}</Link></li>
+                <li><Link to="/lab/ia" className="transition-colors hover:text-mint-200">{tr("Applied AI Lab")}</Link></li>
+                <li><Link to="/#compatibilite" className="transition-colors hover:text-mint-200">{tr("Analyse d’offre")}</Link></li>
+                <li><Link to="/#assistant" className="transition-colors hover:text-mint-200">Questions</Link></li>
               </ul>
             </div>
             <div className="rounded-2xl border border-[#262f38] bg-[#0d1217] p-5 sm:col-span-2 lg:col-span-1">
-              <p className="meta mb-4">Profil</p>
+              <p className="meta mb-4">{tr("Profil")}</p>
               <ul className="space-y-3 text-sm text-ink-200">
-                <li><Link to="/#parcours" className="transition-colors hover:text-mint-200">Parcours</Link></li>
+                <li><Link to="/#parcours" className="transition-colors hover:text-mint-200">{tr("Parcours")}</Link></li>
                 <li><Link to="/#expertise" className="transition-colors hover:text-mint-200">Expertise</Link></li>
                 <li><Link to="/cv" className="transition-colors hover:text-mint-200">CV</Link></li>
                 <li><Link to="/#contact" className="transition-colors hover:text-mint-200">Contact</Link></li>
@@ -67,14 +63,13 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-[#262f38] pt-6 text-xs text-ink-300 lg:flex-row lg:items-center lg:justify-between">
-          <p>© {new Date().getFullYear()} Florian Guillot. </p>
-          <p className="max-w-lg">Données fictives dans les démonstrations. Aucune donnée confidentielle ou d’ancien employeur n’est exposée.</p>
+          <p>© {tr(new Date().getFullYear())}{tr(" Florian Guillot. ")}</p>
+          <p className="max-w-lg">{tr("Données fictives dans les démonstrations. Aucune donnée confidentielle ou d’ancien employeur n’est exposée.")}</p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#36424d] px-3.5 py-2 text-ink-200 transition-colors hover:border-mint-200/60 hover:text-ink-50 lg:self-auto"
-          >
-            Haut de page <ArrowUp className="h-3.5 w-3.5" aria-hidden />
+          >{tr("Haut de page ")}<ArrowUp className="h-3.5 w-3.5" aria-hidden />
           </button>
         </div>
       </div>

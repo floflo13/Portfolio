@@ -6,7 +6,7 @@ export const contact = {
   address: 'Route de Collex, 1293 Bellevue',
   linkedin: LINKEDIN_URL,
   email: (import.meta.env.VITE_PUBLIC_CONTACT_EMAIL as string | undefined) || null,
-  locations: ['Genève', 'Suisse romande', 'Région lyonnaise'],
+  locations: ['Genève', 'Vaud'],
 };
 
 export const identity = {
@@ -17,7 +17,7 @@ export const identity = {
   headline: { lead: 'De la donnée', em: "à l'intelligence." },
   intro:
     "Je relie les besoins métiers, la Business Intelligence et l'intelligence artificielle pour concevoir des solutions numériques utiles, compréhensibles et opérationnelles.",
-  availability: 'Ouvert aux opportunités - Genève, Suisse romande & région lyonnaise',
+  availability: 'Ouvert aux opportunités - Genève et Vaud',
   roles: ['Business Intelligence Analyst', 'Data Analyst', 'Business Analyst', 'Créateur de produits IA', 'Product'],
 };
 

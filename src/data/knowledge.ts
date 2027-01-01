@@ -132,7 +132,7 @@ export const knowledge: KnowledgeEntry[] = [
       'À vérifier en entretien : taille d’équipe, rituels attendus, domaine métier du poste.',
     ],
     refs: [
-      { label: 'Analyser une offre', to: '/lab/ia#compatibilite' },
+      { label: 'Analyser une offre', to: '/#compatibilite' },
       { label: 'Projets', to: '/#realisations' },
     ],
   },
@@ -156,7 +156,9 @@ export const knowledge: KnowledgeEntry[] = [
     summary: 'Ses outils couvrent la BI, l’IA appliquée et le développement de produits web.',
     points: [
       'BI (avancé) : Power BI, DAX, SSAS Tabular, modélisation en étoile ; Power Query et SSRS (opérationnel) ; SQL (intermédiaire).',
-      'IA (opérationnel) : API LLM (GPT, Claude), génération d’images, TTS, automatisation, Bolt AI.',
+      'IA (avancé) : LLM (GPT, Claude), conception de fonctionnalités IA et développement assisté par IA.',
+      'IA (opérationnel) : intégration d’API IA, génération d’images, TTS et automatisation.',
+      'Bases de données (avancé) : modélisation relationnelle.',
       'Développement (opérationnel) : React, Tailwind CSS, Supabase, Stripe, intégrations d’API.',
       'Gestion : Jira, Azure DevOps, Agile/Scrum.',
     ],
@@ -181,8 +183,8 @@ export const knowledge: KnowledgeEntry[] = [
   {
     id: 'availability',
     topic: 'Disponibilité & mobilité',
-    keywords: ['disponible', 'disponibilite', 'mobilite', 'localisation', 'ou', 'region', 'geneve', 'lausanne', 'remote', 'teletravail', 'poste recherche', 'recherche'],
-    summary: 'Florian est ouvert aux opportunités à Genève, en Suisse romande et dans la région lyonnaise.',
+    keywords: ['disponible', 'disponibilite', 'mobilite', 'localisation', 'ou', 'region', 'geneve', 'lausanne', 'vaud', 'remote', 'teletravail', 'poste recherche', 'recherche'],
+    summary: 'Florian est ouvert aux opportunités dans les cantons de Genève et de Vaud.',
     points: [
       'Postes visés : BI / Data Analyst, Business Analyst, fonctions produit ou IA appliquée.',
       'Les modalités (date, télétravail, contrat) sont à discuter directement avec lui.',

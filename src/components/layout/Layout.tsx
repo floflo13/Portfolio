@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { Suspense, useEffect, useState, useRef } from 'react';
 import { useLocation, useOutlet, useNavigationType, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -35,7 +36,7 @@ function useHashScroll() {
     const saved=navigation==='POP'&&pathname==='/'&&previous.current?.startsWith('/projets/')?productPositions.get(key):undefined
     if (!hash&&!saved) {
       previous.current = pathname;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: animate && pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
       return;
     }
     let id: string;
@@ -85,7 +86,7 @@ function BackToTop() {
           exit={{ opacity: 0, y: 12 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="no-print fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-lg border border-ink-500 bg-ink-900/80 text-ink-50 backdrop-blur transition-colors hover:border-mint-200/60"
-          aria-label="Retour en haut de page"
+          aria-label={tr("Retour en haut de page")}
         >
           <ArrowUp className="h-4 w-4" />
         </motion.button>
@@ -98,8 +99,7 @@ function PageFallback() {
   return (
     <div className="flex min-h-[80vh] items-center justify-center" role="status" aria-live="polite">
       <span className="meta flex items-center gap-2">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint-200" /> Chargement
-      </span>
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint-200" />{tr(" Chargement")}</span>
     </div>
   );
 }
@@ -111,7 +111,7 @@ export function Layout() {
   const navigate=useNavigate()
   useHashScroll();
   useEffect(()=>{
-    if(location.pathname==='/'&&location.hash==='#lab')navigate('/lab',{replace:true})
+    if(location.pathname==='/'&&location.hash==='#lab')navigate('/',{replace:true})
   },[location.hash,location.pathname,navigate]);
   const report=useRef<HTMLDialogElement>(null)
   const [wide,setWide]=useState(false)
@@ -148,16 +148,16 @@ export function Layout() {
           exit={reduce ? undefined : { opacity: 0, y: -24 }}
           transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          <Suspense fallback={<PageFallback />}>{outlet}</Suspense>
+          <Suspense fallback={<PageFallback />}>{tr(outlet)}</Suspense>
         </motion.main>
       </AnimatePresence>
       <Footer />
       <BackToTop />
-      <dialog ref={report} className={'report-view'+(wide?' wide':'')} aria-label={bible?'Bible interactive':'Suivi Église'} onCancel={e=>{e.preventDefault();closeReport()}}>
-        <div className="report-bar"><button type="button" onClick={closeReport}>Fermer</button>
-          {bible?<a className="bible-external" href={bible} target="_blank" rel="noopener noreferrer">Bible · Nouvel onglet</a>:<strong>Suivi Église</strong>}
-          <button type="button" aria-pressed={wide} onClick={()=>setWide(!wide)}>{wide?'Réduire':'Agrandir'}</button></div>
-              {bible?<iframe key="bible" title="Bible interactive - ADD Lons" src={bible} referrerPolicy="no-referrer"/>:open&&<iframe key="suivi" title="Suivi Église - Données fictives" src="/suivi/" onLoad={e=>{
+      <dialog ref={report} className={'report-view'+(wide?' wide':'')} aria-label={tr(bible?'Bible interactive':'Suivi Église')} onCancel={e=>{e.preventDefault();closeReport()}}>
+        <div className="report-bar"><button type="button" onClick={closeReport}>{tr("Fermer")}</button>
+          {bible?<a className="bible-external" href={bible} target="_blank" rel="noopener noreferrer">{tr("Bible · Nouvel onglet")}</a>:<strong>{tr("Suivi Église")}</strong>}
+          <button type="button" aria-pressed={wide} onClick={()=>setWide(!wide)}>{tr(wide?'Réduire':'Agrandir')}</button></div>
+              {bible?<iframe key="bible" title={tr("Bible interactive - ADD Lons")} src={bible} referrerPolicy="no-referrer"/>:open&&<iframe key="suivi" title={tr("Suivi Église - Données fictives")} src="/suivi/" onLoad={e=>{
           const doc=e.currentTarget.contentDocument
           doc?.querySelector('.topacts a')?.remove()
           doc?.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!doc.querySelector('dialog[open]'))navigate(-1)})

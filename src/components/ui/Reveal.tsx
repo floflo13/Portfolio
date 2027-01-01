@@ -1,3 +1,4 @@
+import { tr } from '@/i18n';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { CSSProperties, ReactNode } from 'react';
 
@@ -25,7 +26,7 @@ export function Reveal({
       viewport={{ once: true, margin: '0px 0px 0px 0px' }}
       transition={{ duration: 0.35, delay, ease: [0.2, 0.7, 0.2, 1] }}
     >
-      {children}
+      {tr(children)}
     </Comp>
   );
 }

@@ -48,14 +48,14 @@ export const skillDomains: SkillDomain[] = [
     accent: 'mint',
     skills: [
       { name: "Intégration d'API IA", level: 'operationnel', context: 'BrandRocket, PulseMind' },
-      { name: 'LLM (GPT, Claude)', level: 'operationnel', context: 'Génération de contenu et d’assistance' },
+      { name: 'LLM (GPT, Claude)', level: 'avance', context: 'Génération de contenu et d’assistance' },
       { name: 'Génération de contenu', level: 'operationnel', context: 'Textes, slogans, scripts audio' },
       { name: 'Synthèse vocale (TTS)', level: 'operationnel', context: 'Audios personnalisés PulseMind' },
       { name: 'Génération d’images', level: 'operationnel', context: 'Logos 2D et 3D BrandRocket' },
       { name: 'Automatisation', level: 'operationnel', context: 'Chaînes IA → contenu → livraison' },
-      { name: 'Conception de fonctionnalités IA', level: 'operationnel', context: 'Du besoin au parcours utilisateur' },
+      { name: 'Conception de fonctionnalités IA', level: 'avance', context: 'Du besoin au parcours utilisateur' },
       { name: 'Prototypage', level: 'operationnel', context: 'MVP rapides, itérations' },
-      { name: 'Développement assisté par IA', level: 'operationnel', context: 'Bolt AI et assistants de code' },
+      { name: 'Développement assisté par IA', level: 'avance', context: 'Bolt AI et assistants de code' },
     ],
   },
   {
@@ -71,7 +71,7 @@ export const skillDomains: SkillDomain[] = [
       { name: 'Supabase', level: 'operationnel', context: 'Base de données, fonctions serveur' },
       { name: 'Stripe', level: 'operationnel', context: 'Paiements et abonnements' },
       { name: 'API & intégrations', level: 'operationnel', context: 'WhatsApp, cartographie, e-mail' },
-      { name: 'Bases de données', level: 'operationnel', context: 'Modélisation relationnelle' },
+      { name: 'Bases de données', level: 'avance', context: 'Modélisation relationnelle' },
     ],
   },
   {
